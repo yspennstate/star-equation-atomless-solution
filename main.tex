@@ -1,0 +1,1291 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pp}{\mathbb P}
+\setlength{\emergencystretch}{2.5em}
+
+% Additional macros for this paper.
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eqlaw}{\overset{\mathrm{law}}{=}}
+\newcommand{\Hd}{\mathcal H}
+\newcommand{\Cc}{C_c}
+\newcommand{\dTV}{d_{\mathrm{TV}}}
+
+\begin{document}
+
+\title[A diffuse solution of the lognormal star equation]{A diffuse ergodic solution of the lognormal star equation
+in case~3 of the Rhodes--Vargas conjecture}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{60G57, 60G55, 60G15, 28A80}
+\keywords{star scale invariance, Gaussian multiplicative chaos, random measures, Poisson segment process, dual phase}
+
+\begin{abstract}
+Rhodes and Vargas conjecture that every nontrivial ergodic lognormal $\star$-scale invariant random measure on
+$\R^d$ belongs, up to a constant factor, to one of four families. In case~3, $\alpha<1$ and $\gamma^2<2d$, the
+predicted family is the atomic Gaussian multiplicative chaos of the dual phase. They add that a stronger decay of
+dependence than ergodicity must be imposed, without specifying it. We show that for every $d\ge2$, $0<\alpha<1$ and
+$0<\sigma<1$ there is a nonzero, stationary, isotropic, ergodic and atomless solution with $\gamma=\alpha\sigma<\alpha$,
+whose generator has a smooth compactly supported scale kernel. It is a Poisson superposition of one-dimensional
+multiplicative chaoses on random segments. For two balls of fixed radius at distance $R$, the total variation distance
+between the joint law of the restrictions and the product law is $O(R^{-2(d-1)})$, which is integrable for $d\ge3$, and
+it is positive whenever the closed balls are disjoint. The atomic chaos predicted by the conjecture solves the same
+equation with the same generator, as is implicit in the heuristics of Rhodes and Vargas, so this equation has two ergodic solutions that are not multiples of each other. The mass of a unit ball
+of our solution has a tail of exact order $v^{-\beta}$ with $\beta<\alpha$, and we identify the constant. The
+supercritical part $(\gamma/\alpha)^2>2d$ of case~3 is not reached. We also remove the moment assumption from the first
+case of the conjecture for the same kernels: for $\alpha=1$ and $\gamma^2<2d$ every stationary ergodic nonzero solution
+is a deterministic multiple of the subcritical chaos.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A random Radon measure $M$ on $\R^d$ is \emph{lognormal $\star$-scale invariant} if for every $0<\varepsilon\le1$
+\begin{equation}\label{eq:star}
+\bigl(M(A)\bigr)_{A\in\mathcal B(\R^d)}\eqlaw\Bigl(\int_A e^{\omega_\varepsilon(x)}\,M^\varepsilon(dx)\Bigr)_{A\in\mathcal
+B(\R^d)} .
+\end{equation}
+Here $\omega_\varepsilon$ is a stationary Gaussian process that is continuous in probability, and $M^\varepsilon$ is a
+random measure, independent of $\omega_\varepsilon$, with $(M^\varepsilon(A))_A\eqlaw(M(A/\varepsilon))_A$
+\cite[Definition~2.17]{RV}. We call~\eqref{eq:star} the \emph{star equation} and $\omega_\varepsilon$ its
+\emph{generator}. The equation is a continuous analogue of Mandelbrot's star equation for multiplicative cascades
+\cite[Section~3.1]{ARV}. A solution is \emph{good} if, for each $\varepsilon<1$, the covariance function
+$k_\varepsilon$ of $\omega_\varepsilon$ is continuous, tends to $0$ at infinity, and satisfies the weighted Lipschitz
+bound $|k_\varepsilon(r)-k_\varepsilon(r')|\le C_\varepsilon\,\vartheta(\min(|r|,|r'|))\,|r-r'|$ for a decreasing
+$\vartheta:(0,\infty)\to[0,\infty)$ with $\int_1^\infty\vartheta(u)\ln u\,du<\infty$
+\cite[Definition~2.18, (2.19)--(2.21)]{RV}.
+
+Allez, Rhodes and Vargas prove that a good solution with $\E[M([0,1]^d)^{1+\delta}]<\infty$ for some $\delta>0$
+(and, for $d\ge2$, with covariance of $\omega_\varepsilon$ differentiable off the origin) is a
+nonnegative random variable times an independent Gaussian multiplicative chaos whose covariance has the form
+$\int_1^\infty k(xu)u^{-1}\,du$ \cite[Theorems~4 and~10]{ARV}, \cite[Theorem~2.19]{RV}. If the solution is ergodic the
+random factor is a constant \cite[Section~3.2]{ARV}. Rhodes, Sohier and Vargas prove the analogous result for
+infinitely divisible generators, again under a moment of order $1+\delta$ \cite[Theorem~16]{RSV}. They remark that
+solutions without such a moment require a different set of measures \cite[Section~3.2]{RSV}.
+
+The classification of all solutions goes back to Barral, Jin, Rhodes and Vargas and to Duplantier, Rhodes, Sheffield
+and Vargas, with discrete multiplicative cascades as the model case (references~[17], [57] and~[60] of~\cite{RV}, as
+cited in~\cite[Section~6.3]{RV}). Rhodes, Sohier and Vargas state it for infinitely divisible generators
+\cite[Section~5.2, Conjectures~23 and~24]{RSV}. We use the lognormal form in~\cite[Section~6.3, p.~52]{RV}:
+\begin{quote}
+\emph{It is conjectured that all the non-trivial ergodic lognormal star scale invariant random measures (actually, we
+need to impose a stronger dependence decay than ergodicity) belong to one of the families listed below, up to a
+constant multiplicative factor.}
+\end{quote}
+Rhodes and Vargas assume (compare~\cite[Conjecture~23]{RSV}) that there is an $\alpha\in(0,1]$ with
+$\E[e^{\alpha\omega_\varepsilon(r)}]=\varepsilon^d$. Then, with
+$\varepsilon=e^{-t}$, one can write $\alpha\omega_{e^{-t}}-\E[\alpha\omega_{e^{-t}}]=\gamma X_t$, where $\gamma^2\le2d$
+and $X_t$ is a centered stationary Gaussian field with
+\begin{equation}\label{eq:610}
+\mathrm{Cov}\bigl(X_t(0),X_t(x)\bigr)=\int_1^{e^t}\frac{k(ux)}{u}\,du
+\end{equation}
+for a continuous covariance function $k$ with $k(0)=1$ \cite[(6.10)]{RV}. Conjecture~6.4 of~\cite{RV} lists four
+cases. Case~1: if $\alpha=1$ and $\gamma^2<2d$, the solution is the standard Gaussian multiplicative chaos, as in
+\cite[Theorem~2.19]{RV}. Case~3: if $\alpha<1$ and $\gamma^2<2d$, then $M$ is an atomic Gaussian multiplicative chaos of
+the dual phase \cite[Section~6.2]{RV}. Cases~2 and~4 concern $\gamma^2=2d$. Rhodes and Vargas state that cases~2, 3
+and~4 are conjectures \cite[p.~52]{RV}: they regard case~1 as given by \cite[Theorem~2.19]{RV}, which assumes a moment
+of order $1+\delta$. The atomic chaos of case~3 is obtained by the subordination procedure of \cite[Section~6.2, p.~46]{RV}, which
+\cite[Conjecture~24(3)(a)--(b)]{RSV} states for every $\alpha\in(0,1)$: sample the standard chaos $Z$ with parameter
+$\gamma$, then, given $Z$, an independently scattered random measure $\mathcal N$ with
+$\E[e^{-q\mathcal N(A)}\mid Z]=e^{-q^\alpha Z(A)}$ for $q\ge0$.
+
+Our first result is a solution in case~3 that has no atoms.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge2$, $0<\alpha<1$ and $0<\sigma<1$, and put $\gamma=\alpha\sigma$ and
+\[
+H=\frac{d+\gamma^2/2}{\alpha}-\frac{\sigma^2}{2}.
+\]
+Let $k$ be the scale kernel of Section~\ref{sec:field}; it is smooth, radial, takes values in $[0,1]$, has $k(0)=1$,
+and vanishes outside the unit ball. There is a random Radon measure $M$ on $\R^d$ with the following properties.
+\begin{enumerate}
+\item[(i)] $M$ solves the star equation~\eqref{eq:star} for every $0<\varepsilon\le1$ with the generator
+$\omega_\varepsilon=\sigma X_t-(H+\sigma^2/2)t$, $t=\ln(1/\varepsilon)$, where $X_t$ is the Gaussian field with
+covariance~\eqref{eq:610}. The solution is good. For $0<\varepsilon<1$, the number $\alpha$ is the only $q\in(0,1]$ with
+$\E[e^{q\omega_\varepsilon(x)}]=\varepsilon^d$, and $\alpha\omega_\varepsilon-\E[\alpha\omega_\varepsilon]=\gamma
+X_t$ with $\gamma^2<2d$. So $M$ lies in case~3 of~\cite[Conjecture~6.4]{RV}.
+\item[(ii)] $M$ is stationary, isotropic and ergodic. Almost surely $M\ne0$ and $M$ has no atoms.
+\item[(iii)] For every $\rho>0$ there is a constant $C=C(d,\rho)$ such that for all $x_1,x_2\in\R^d$ with
+$|x_1-x_2|=R>0$, the total variation distance between the joint law of the restrictions of $M$ to $B(x_1,\rho)$ and
+$B(x_2,\rho)$ and the product of their laws is at most $CR^{-2(d-1)}$. For $d\ge3$ this bound is integrable over
+$x_2-x_1\in\R^d$.
+\end{enumerate}
+\end{theorem}
+
+Here $B(x,\rho)$ is the open ball; restrictions to closed balls give the same bound, since $M$ gives zero mass to
+spheres (Remark~\ref{rem:sphere}). Since $H-d=(1-\alpha)(d/\alpha-\sigma^2/2)$, we have $H>d$ (Lemma~\ref{lem:param}).
+For example, $d=3$ and $\alpha=\sigma=1/2$ give $\gamma=1/4$ and $H=95/16$.
+
+\emph{Where the example lies in case~3.} The generator satisfies $\omega_\varepsilon-\E[\omega_\varepsilon]=(\gamma/\alpha)
+X_t$, so $\gamma/\alpha=\sigma<1$ is the intermittency of the generator itself. Section~6.2 of~\cite{RV} introduces the
+dual phase for the supercritical regime, in which this intermittency $\bar\gamma=\gamma/\alpha$ satisfies
+$\bar\gamma^2>2d$ \cite[Section~6.2, pp.~44 and~49]{RV}. Our examples are far from that regime. Case~3 as stated covers
+all $\alpha<1$ and $\gamma^2<2d$, and the subordination above is defined for all of them; this is the reading of
+case~3 used here. The construction needs $\sigma<1$. It cannot reach $\sigma^2\ge2$, because the chaos of the field
+$\sigma X$ on a line is then zero \cite[Theorem~2.10]{RV}. The part of case~3 with $\gamma/\alpha\ge1$, and in particular
+the supercritical part $(\gamma/\alpha)^2>2d$, remains open.
+
+\begin{corollary}\label{cor:conj}
+Case~3 of~\cite[Conjecture~6.4]{RV} fails within the class of nontrivial good solutions whose restrictions to balls of
+fixed radius at distance $R$ have total variation dependence $O(R^{-2(d-1)})$. For $d\ge3$ this rate is integrable
+over translations.
+\end{corollary}
+
+\begin{proof}
+The atomic chaos $\mathcal N$ of case~3 is purely atomic: given $Z$, it is the sum $\sum_iz_i\delta_{x_i}$ over a Poisson
+process of pairs $(x_i,z_i)$ with intensity $Z(dx)\,\alpha z^{-\alpha-1}dz/\Gamma(1-\alpha)$, since this sum has the
+conditional Laplace transforms $e^{-q^\alpha Z(A)}$ on disjoint sets $A$ (Section~\ref{sec:dual}); see also
+\cite[Section~6.2, p.~46]{RV}. So is any constant multiple of $\mathcal N$. The measure $M$ of Theorem~\ref{thm:main} is nonzero
+and has no atoms, so its law is not the law of such a measure.
+\end{proof}
+
+\begin{remark}\label{rem:ergodiconly}
+In particular case~3 fails for nontrivial ergodic good solutions. Rhodes and Vargas themselves expect this: the
+parenthesis in the quotation says that ergodicity alone is not enough.
+\end{remark}
+
+Rhodes and Vargas do not specify which stronger decay of dependence is intended. Our solution has no finite-range
+independence: the total variation distance in part~(iii) is positive for every $R>2\rho$ (Proposition~\ref{prop:tvlower}).
+The dependence comes from long segments that meet both windows. In contrast, for the same generator the atomic chaos
+$\mathcal N$ of case~3 is also a solution, as is implicit in~\cite[Section~6.2, (6.4)--(6.6)]{RV}, and its restrictions to sets at distance at least $1$ are independent
+(Proposition~\ref{prop:dual}). So a version of case~3 restricted to solutions with finite-range independence, for
+example a $d$-dimensional analogue of the cut-off of~\cite[Definition~7]{ARV}, is consistent with all our results.
+We do not address it. Proposition~\ref{prop:dual} also shows that, for this fixed good generator, the star equation
+has two stationary ergodic solutions, $M$ and $\mathcal N$, that are not constant multiples of each other. For branching random
+walks the corresponding fixed-point equation has a unique solution in law \cite[Section~6.2, p.~46]{RV}.
+
+The solution has heavy tails. Write $\bar B_1$ for the closed unit ball centred at the origin. Lines are written
+$\ell=(\theta,b)$ with $\theta$ in the unit sphere $S^{d-1}$ and $b$ in the orthogonal complement $\theta^\perp$; the
+line is $\{b+u\theta:u\in\R\}$. The measure $d\ell=\pi(d\theta)\,\Hd^{d-1}(db)$ uses the uniform probability measure
+$\pi$ on $S^{d-1}$ and the $(d-1)$-dimensional Lebesgue measure $\Hd^{d-1}$ on $\theta^\perp$. For a line $\ell$, the
+random measure $G_\ell$ is the one-dimensional chaos on $\ell$ built in Section~\ref{sec:line}.
+
+\begin{theorem}\label{thm:tail}
+In the setting of Theorem~\ref{thm:main} put $\beta=(d-1)/(H-1)$. Then $0<\beta<\alpha<1$, and
+\[
+\lim_{v\to\infty}v^\beta\,\Pp\bigl(M(\bar B_1)>v\bigr)=\frac1{d-1}\,\E\int G_\ell(\bar B_1)^\beta\,d\ell\ \in(0,\infty).
+\]
+In particular $\E[M(\bar B_1)^p]=\infty$ for every $p\ge\beta$, and so for every $p\in[\beta,\alpha)$.
+\end{theorem}
+
+For $d=3$ and $\alpha=\sigma=1/2$ one gets $\beta=32/79$, while the root of the star equation is $\alpha=1/2$.
+
+Our second main result removes the moment assumption from case~1 for these kernels.
+
+\begin{theorem}\label{thm:branch1}
+Let $d\ge1$, let $k$ be as in Section~\ref{sec:field}, and let $0<\gamma_0^2<2d$. Let $Z$ be the Gaussian multiplicative
+chaos $\lim_{n\to\infty}e^{\gamma_0X_n(x)-\gamma_0^2n/2}\,dx$ (Lemma~\ref{lem:gmc}). Let $M$ be a stationary, ergodic random
+Radon measure on $\R^d$ that is not almost surely zero. Assume that $M$ solves~\eqref{eq:star} for every
+$\varepsilon=e^{-t}$, $t\in\N$, with generator $\omega_\varepsilon=\gamma_0X_t-(d+\gamma_0^2/2)t$. Then
+$m=\E[M([0,1)^d)]$ is finite and positive, and $M\eqlaw mZ$.
+\end{theorem}
+
+The generator in Theorem~\ref{thm:branch1} satisfies $\E[e^{\omega_\varepsilon}]=\varepsilon^d$, so $\alpha=1$ in the
+notation of~\cite[Section~6.3]{RV}, and $\gamma_0$ plays the role of their $\gamma$. We write $\gamma_0$ because $\gamma$
+denotes $\alpha\sigma$ elsewhere in this paper. Compared with~\cite[Theorems~4 and~10]{ARV}, Theorem~\ref{thm:branch1} needs no
+moment of order $1+\delta$, and no moment of order one; it assumes ergodicity and a specific class of kernels.
+Theorem~\ref{thm:tail} shows that, in case~3, solutions need not have finite moments of all orders below $\alpha$.
+
+\emph{Idea of the proofs.} Take a Poisson process of segments in $\R^d$ whose law is invariant under translations,
+rotations and dilations. On every segment put the one-dimensional chaos of the same $d$-dimensional Gaussian field,
+weighted by the power $r^{H-1}$ of the segment length $r$. Splitting the Gaussian field at scale $t$ and dilating the
+segments by $e^t$ gives the star equation with the stated drift. The line chaoses are diffuse because $\sigma<1$ keeps
+them in $L^2$. Two distant windows are dependent only through segments that meet both. Such a segment is long and points
+along the line through the two centres; each of these two constraints costs a factor $R^{1-d}$. For the tail, replacing
+each segment's piece of the unit ball by its full chord turns the mass into a stable variable with a random scale. For
+Theorem~\ref{thm:branch1} we compare the star transform of a general input with the chaos: we smooth and cap the input,
+discard the last few scales of the field by a conditional variance bound that uses atomlessness of the chaos, and then
+use the mean ergodic theorem. A truncation of the solution itself rules out infinite intensity.
+
+Section~\ref{sec:setting} sets up notation, the field and facts on the chaos. Section~\ref{sec:line} constructs the line
+chaos. Section~\ref{sec:construction} proves parts~(i) and~(ii) of Theorem~\ref{thm:main}, except ergodicity.
+Section~\ref{sec:mixing} proves part~(iii), ergodicity and the lower bound on dependence. Section~\ref{sec:tail}
+proves Theorem~\ref{thm:tail}, Section~\ref{sec:branch1} proves Theorem~\ref{thm:branch1}, and
+Section~\ref{sec:dual} shows that the atomic chaos solves the same equation as $M$. The symbols are listed in
+Appendix~\ref{app:symbols}.
+
+\section{Setting}\label{sec:setting}
+
+\subsection{Notation and standard tools}
+We write $|A|$ for the Lebesgue measure of a Borel set $A\subseteq\R^d$, $B(x,r)$ for the open ball and $\bar B(x,r)$
+for the closed ball. $V_m=\pi^{m/2}/\Gamma(m/2+1)$ is the volume of the unit ball of $\R^m$, and $|S^{d-1}|$ is the
+surface area of the unit sphere $S^{d-1}\subset\R^d$. The uniform probability measure on $S^{d-1}$ is $\pi$, and
+$\Hd^1$ is length measure. $\Cc=\Cc(\R^d)$ is the space of continuous compactly supported functions and $\Cc^+$ its
+nonnegative elements. For a measure $\nu$ and $f\ge0$ we write $\nu(f)=\int f\,d\nu$. For $\lambda>0$ we write
+$\nu_\lambda$ for the measure $A\mapsto\nu(\lambda A)$, so that $\int f\,d\nu_\lambda=\int f(y/\lambda)\,\nu(dy)$. The
+restriction of $\nu$ to a Borel set $O$ is $\nu|_O$.
+
+A random measure is a random element of the space of Radon measures on $\R^d$ with the $\sigma$-algebra generated by
+the maps $\nu\mapsto\nu(f)$, $f\in\Cc$. Its law is determined by the joint laws of $(\nu(f_1),\dots,\nu(f_p))$. A
+sequence $\nu_n$ converges \emph{vaguely} to $\nu$ if $\nu_n(f)\to\nu(f)$ for every $f\in\Cc$. The total variation
+distance of two laws $P_1,P_2$ is $\dTV(P_1,P_2)=\sup_E|P_1(E)-P_2(E)|$. A stationary random measure is \emph{ergodic} if every
+event invariant under all translations has probability $0$ or $1$. It is \emph{isotropic} if its law is invariant under
+rotations.
+
+We fix a countable set $\mathcal C\subset\Cc^+$ with two properties: for each $j\in\N$ it contains a function $h_j$ with
+$\mathbf 1_{B(0,j)}\le h_j$; and for every $f\in\Cc^+$ and $\epsilon_0>0$ there are $h\in\mathcal C$ and $j$ such that
+$\|f-h\|_\infty<\epsilon_0$ and both $f$ and $h$ vanish outside $B(0,j)$. Such a set exists by the Stone--Weierstrass
+theorem. If $\nu_n$ are Radon measures and $\lim_n\nu_n(h)$ exists in $\R$ for every $h\in\mathcal C$, then
+$\sup_n\nu_n(B(0,j))\le\sup_n\nu_n(h_j)<\infty$. Hence $\nu_n(f)$ is a Cauchy sequence for every $f\in\Cc^+$, the limit
+is a positive linear functional, and by the Riesz representation theorem $\nu_n$ converges vaguely to a Radon measure.
+Two Radon measures that agree on $\mathcal C$ are equal.
+
+We use the following standard facts about a Poisson process $\Pi$ on a space $\Xi$ with $\sigma$-finite intensity
+$\mu$, independent of a random element $\mathcal W$.
+\begin{enumerate}
+\item[(P1)] (Campbell) For jointly measurable $F\ge0$, $\E\sum_{\xi\in\Pi}F(\xi,\mathcal W)=\int\E F(\xi,\mathcal
+W)\,\mu(d\xi)$. In particular, if $\Pp(F(\xi,\mathcal W)>0)=0$ for every $\xi$, then almost surely $F(\xi,\mathcal W)=0$
+for all $\xi\in\Pi$.
+\item[(P2)] (Restriction) The restrictions of $\Pi$ to disjoint measurable sets are independent Poisson processes.
+\item[(P3)] (Mapping) Let $g:\Xi\to[0,\infty)$ be measurable with $\mu(g>y)<\infty$ for every $y>0$. Then the points
+$g(\xi)$, $\xi\in\Pi$, $g(\xi)>0$, form a Poisson process on $(0,\infty)$ whose intensity is the image of $\mu$ under
+$g$, restricted to $(0,\infty)$.
+\end{enumerate}
+
+\subsection{The scale kernel and the field}\label{sec:field}
+Fix a smooth radial function $\varphi:\R^d\to[0,\infty)$ that vanishes outside $\bar B(0,1/2)$ and is not identically
+zero. Put
+\[
+k(z)=\frac{\int\varphi(w)\varphi(w+z)\,dw}{\int\varphi(w)^2\,dw}.
+\]
+Then $k$ is smooth, radial and positive definite, $k(0)=1$, and $0\le k\le1$ by the Cauchy--Schwarz inequality. If
+$|z|\ge1$, the set of $w$ with $|w|\le1/2$ and $|w+z|\le1/2$ has at most one point, so $k(z)=0$. Since $k$ is smooth
+and has its maximum at $0$, its gradient vanishes at $0$, and Taylor's formula gives a constant $C_k$ with
+\begin{equation}\label{eq:kquad}
+0\le1-k(z)\le C_k|z|^2\qquad(z\in\R^d).
+\end{equation}
+For $0\le t\le\infty$ put
+\[
+K_t(z)=\int_0^tk(e^sz)\,ds .
+\]
+The substitution $u=e^s$ shows that $K_t$ is the covariance~\eqref{eq:610}. We record four properties.
+\begin{enumerate}
+\item[(K1)] $K_t(z)=0$ for $|z|\ge1$, and $K_t$ is smooth for $t<\infty$.
+\item[(K2)] $0\le K_t(z)\le\min\bigl(t,\ln^+(1/|z|)\bigr)$, because $0\le k\le1$ and $k(e^sz)=0$ once $e^s|z|\ge1$.
+\item[(K3)] For $0\le s<t$, $(K_t-K_s)(z)=K_{t-s}(e^sz)$. It lies in $[0,t-s]$ and vanishes for $|z|\ge e^{-s}$.
+\item[(K4)] Put $\chi(a)=\int_0^a\sup_{|w|\le u}(1-k(w))\,u^{-1}du$ for $a\ge0$. Then $\chi$ is nondecreasing,
+$\chi(a)\le C_ka^2/2$ by~\eqref{eq:kquad}, and $t-K_t(z)\le\chi(e^t|z|)$. Indeed, for $z\ne0$ the substitution
+$u=e^s|z|$ gives $t-K_t(z)=\int_{|z|}^{e^t|z|}(1-k(uz/|z|))\,u^{-1}du$.
+\end{enumerate}
+
+Let $\mathcal W(dz,du)$ be a Gaussian white noise on $\R^d\times[0,\infty)$ with control measure $dz\,du$, and put
+\[
+X_t(x)=\|\varphi\|_2^{-1}\int_{\R^d\times[0,t]}e^{du/2}\varphi\bigl(e^u(x-z)\bigr)\,\mathcal W(dz,du).
+\]
+The isometry of the white-noise integral and the substitution $w=e^u(x-z)$ give
+$\E[X_s(x)X_t(y)]=\|\varphi\|_2^{-2}\int_0^{s\wedge t}\int\varphi(w)\varphi(w+e^u(y-x))\,dw\,du=K_{s\wedge t}(x-y)$.
+The increment $X_t-X_s$ depends only on $\mathcal W$ on $\R^d\times(s,t]$, so the field has independent increments in
+$t$. Let $\mathcal F_t$ be the $\sigma$-algebra generated by $\mathcal W$ on $\R^d\times[0,t]$. Since
+$\E[(X_t(x)-X_s(y))^2]\le2|t-s|+4\chi(e^T|x-y|)\le2|t-s|+2C_ke^{2T}|x-y|^2$ for $s,t\le T$, Kolmogorov's continuity
+criterion for Gaussian processes gives a version of $X$ that is jointly continuous in $(t,x)$. We use this version.
+
+\begin{lemma}\label{lem:split}
+Fix $t\ge0$ and $\lambda=e^t$. The field $X^{(t)}_s(y)=X_{t+s}(y/\lambda)-X_t(y/\lambda)$, $s\ge0$, $y\in\R^d$, is
+independent of $\mathcal F_t$ and has the law of $X$.
+\end{lemma}
+
+\begin{proof}
+$X^{(t)}$ is a function of $\mathcal W$ on $\R^d\times(t,\infty)$, so it is independent of $\mathcal F_t$. It is a
+centered Gaussian field, so its law is determined by its covariance. By independent increments and (K3),
+$\E[X^{(t)}_s(y)X^{(t)}_{s'}(y')]=(K_{t+s\wedge s'}-K_t)((y-y')/\lambda)=K_{s\wedge s'}(y-y')$.
+\end{proof}
+
+\subsection{The star equation for the field}\label{sec:stareq}
+For $t\ge0$ let $\omega_t$ denote a generator of the form $\omega_t=p_1X_t-p_2t$ with real constants $p_1,p_2$; we write
+$\omega_\varepsilon$ for $\omega_{\ln(1/\varepsilon)}$ when we refer to~\eqref{eq:star}. Such a process is stationary,
+Gaussian and continuous. Its covariance $p_1^2K_t$ is continuous and vanishes outside the unit ball by (K1). It is
+Lipschitz, since $|\nabla K_t|\le e^t\|\nabla k\|_\infty$. So the weighted Lipschitz bound of
+\cite[(2.20)--(2.21)]{RV} holds with $\vartheta=\mathbf 1_{(0,1]}$: if $\min(|r|,|r'|)>1$ both values are $0$, and
+otherwise the Lipschitz bound applies. Condition~\cite[(2.19)]{RV} holds by (K1). Thus every solution of~\eqref{eq:star}
+with such a generator is good in the sense of~\cite[Definition~2.18]{RV}.
+
+\subsection{Gaussian multiplicative chaos}\label{sec:gmc}
+Let $\gamma_0>0$ be a parameter. It is free in Section~\ref{sec:branch1}; in Section~\ref{sec:dual} we take
+$\gamma_0=\gamma=\alpha\sigma$. Put $W_t(x)=\exp(\gamma_0X_t(x)-\gamma_0^2t/2)$ and $Z_t(dx)=W_t(x)\,dx$. The theory of
+Kahane, as presented in~\cite[Section~2.1]{RV}, gives the following facts.
+
+\begin{lemma}\label{lem:gmc}
+Let $0<\gamma_0^2<2d$. Almost surely, $Z_n$ converges vaguely as $n\to\infty$ through the integers to a random Radon
+measure $Z$. For every $f\in\Cc^+$ the martingale $(Z_n(f))_n$ is uniformly integrable, and $\E[Z(f)]=\int f\,dx$
+for $f\in\Cc$. Almost surely $Z$ has no atoms.
+\end{lemma}
+
+\begin{proof}
+Write $K_\infty=\sum_{j\ge1}K^{(j)}$ with $K^{(j)}(z)=\int_{j-1}^jk(e^sz)\,ds$. Each $K^{(j)}(x-y)$ is continuous,
+nonnegative and positive definite, so $K_\infty$ is of $\sigma$-positive type in the sense of~\cite[(2.1)]{RV}. The
+increments $X_j-X_{j-1}$ are independent with covariance $K^{(j)}$, and $\E[X_n(x)^2]=n$. Hence $Z_n$ restricted to a
+bounded open set $D$ is the sequence $M_{n,\gamma}$ of~\cite[(2.2)]{RV}, with $\gamma_0$ in place of their $\gamma$ and with reference measure
+the Lebesgue measure on $D$. It
+converges almost surely \cite[Section~2.1]{RV}. Applying this to $D=B(0,j)$ for all $j$ gives an almost sure vague limit
+$Z$ on $\R^d$.
+
+Next, $K_\infty(z)=\ln^+(1/|z|)+g(z)$ with $g$ bounded and continuous. Indeed, write $k(z)=k_0(|z|)$. For $0<|z|<1$,
+(K4) with $t=\ln(1/|z|)$ gives $K_\infty(z)=\ln(1/|z|)-I(|z|)$ with $I(r)=\int_r^1(1-k_0(u))\,u^{-1}du$. By~\eqref{eq:kquad}
+the integrand is at most $C_ku$, so $I$ is continuous on $[0,1]$ with $I(1)=0$. For $|z|\ge1$ both sides vanish. So
+$g(z)=-I(\min(|z|,1))$. This is the form~\cite[(2.5)]{RV} with $T=1$. The Lebesgue measure on a bounded domain is in
+the class $\mathcal R^+_{a}$ of~\cite[Definition~2.4]{RV} for every $a<d$ \cite[Section~2.1]{RV}. Choose
+$a\in(\gamma_0^2/2,d)$. By~\cite[Theorem~2.5]{RV}, for each compact $A\subset D$ the martingale $(Z_n(A))_n$ is uniformly
+integrable. For $f\in\Cc^+$ supported in a compact $A\subset D$ the martingale $Z_n(f)\le\|f\|_\infty Z_n(A)$ is then
+uniformly integrable and converges almost surely, so $\E[Z(f)]=\lim_n\E[Z_n(f)]=\int f\,dx$. By~\cite[Theorem~2.6]{RV}
+and the remark after it, a nondegenerate limit for a reference measure in some class $\mathcal R^+_a$ has no atoms.
+\end{proof}
+
+\section{Chaos on lines}\label{sec:line}
+
+Fix $0<\sigma<1$ and put $U_t(x)=\exp(\sigma X_t(x)-\sigma^2t/2)$. A line is $\ell=(\theta,b)$ with $\theta\in S^{d-1}$
+and $b\in\theta^\perp$; as a set it is $\{b+u\theta:u\in\R\}$. Let $\Hd^1_\ell$ be length measure on $\ell$ and
+$G_{\ell,t}(dx)=U_t(x)\,\Hd^1_\ell(dx)$. Since $U_n$ is continuous, $G_{\ell,n}(h)=\int_\R h(b+u\theta)U_n(b+u\theta)\,du$
+is jointly measurable in $(\theta,b,\mathcal W)$. Let $E_\ell$ be the event that $\lim_nG_{\ell,n}(h)$ exists for all
+$h\in\mathcal C$. On $E_\ell$ let $G_\ell$ be the vague limit of $G_{\ell,n}$; off $E_\ell$ put $G_\ell=0$. Then
+$(\ell,\mathcal W)\mapsto G_\ell(f)$ is jointly measurable for $f\in\Cc$, and by a monotone class argument
+$(\ell,\mathcal W)\mapsto G_\ell(A)$ is jointly measurable for every Borel set $A$. We call $G_\ell$ the \emph{line chaos}
+on $\ell$. It is carried by $\ell$.
+
+\begin{lemma}\label{lem:line}
+Fix a line $\ell$.
+\begin{enumerate}
+\item[(i)] $\Pp(E_\ell)=1$. For every $f\in\Cc$, $G_{\ell,t}(f)\to G_\ell(f)$ in $L^2$ as $t\to\infty$ through the reals.
+\item[(ii)] $\E[G_\ell(A)]=\Hd^1(\ell\cap A)$ for every Borel set $A$.
+\item[(iii)] For every closed interval $I\subset\ell$ of length $\delta\le1$,
+$\E[G_\ell(I)^2]\le c_\sigma\delta^{2-\sigma^2}$ with $c_\sigma=2/((1-\sigma^2)(2-\sigma^2))$.
+\item[(iv)] Almost surely $G_\ell$ has no atoms.
+\item[(v)] Let $O\subseteq\R^d$ be open and write $X|_O=(X_n(x))_{n\in\N,\,x\in O}$. For $f\in\Cc$ vanishing outside
+$O$ put $G^O_\ell(f)=\liminf_nG_{\ell,n}(f)$. Then $(\ell,X|_O)\mapsto G^O_\ell(f)$ is jointly measurable, and
+$G^O_\ell(f)=G_\ell(f)$ on $E_\ell$.
+\item[(vi)] Almost surely $G_\ell(I)>0$ for every nonempty open interval $I\subseteq\ell$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $s<t$. The increment $X_t-X_s$ is independent of $\mathcal F_s$ with variance $t-s$, so
+$\E[U_t(x)\mid\mathcal F_s]=U_s(x)$. For $f\in\Cc^+$, Fubini's theorem then shows that $(G_{\ell,t}(f))_{t\ge0}$ is a
+nonnegative $(\mathcal F_t)$-martingale. Its paths are continuous because $X$ is jointly continuous. It converges almost
+surely along the integers for every $h\in\mathcal C$, so $\Pp(E_\ell)=1$. For $f,h\in\Cc$,
+\[
+\E[G_{\ell,t}(f)G_{\ell,t}(h)]=\iint f(x)h(y)e^{\sigma^2K_t(x-y)}\,\Hd^1_\ell(dx)\Hd^1_\ell(dy).
+\]
+By (K2), $e^{\sigma^2K_t(x-y)}\le\max(1,|x-y|^{-\sigma^2})$, which is integrable on bounded subsets of $\ell\times\ell$
+because $\sigma^2<1$. So the martingale $G_{\ell,t}(f)$ is bounded in $L^2$. It converges in $L^2$ as $t\to\infty$, and
+its limit is the almost sure limit along the integers, which is $G_\ell(f)$. By linearity this holds for $f\in\Cc$.
+
+(ii) $L^2$ convergence gives $\E[G_\ell(f)]=\int f\,d\Hd^1_\ell$ for $f\in\Cc$. Monotone class arguments extend this to
+Borel sets.
+
+(iii) By (i) and dominated convergence in $t$,
+\[
+\E[G_\ell(f)^2]=\iint f(x)f(y)e^{\sigma^2K_\infty(x-y)}\Hd^1_\ell(dx)\Hd^1_\ell(dy).
+\]
+Choose
+$f_j\in\Cc^+$ with $f_j\le1$, all supported in a fixed ball, and $f_j\downarrow\mathbf 1_I$ pointwise. Then $G_\ell(f_j)\downarrow
+G_\ell(I)$, and Fatou's lemma and dominated convergence give
+\[
+\E[G_\ell(I)^2]\le\int_I\!\int_Ie^{\sigma^2K_\infty(x-y)}\,\Hd^1(dx)\Hd^1(dy)\le\int_0^\delta\!\!\int_0^\delta
+|u-u'|^{-\sigma^2}du\,du'=\frac{2\delta^{2-\sigma^2}}{(1-\sigma^2)(2-\sigma^2)} ,
+\]
+where we used $|u-u'|\le\delta\le1$.
+
+(iv) Fix a closed interval $I\subset\ell$ of length $1$. For $j\in\N$ cut $I$ into $2^j$ closed intervals $I_{j,i}$ of
+length $2^{-j}$ and put $\Sigma_j=\sum_iG_\ell(I_{j,i})^2$. By (iii), $\E[\Sigma_j]\le2^jc_\sigma2^{-j(2-\sigma^2)}=
+c_\sigma2^{-j(1-\sigma^2)}$. If $G_\ell$ has an atom of mass at least $a_0>0$ in $I$, then $\Sigma_j\ge a_0^2$ for every
+$j$. Hence this event has probability at most $\E[\Sigma_j]/a_0^2$ for every $j$, that is, probability $0$. Take the
+union over $a_0=1/i$, $i\in\N$, and over countably many intervals covering $\ell$.
+
+(v) $G_{\ell,n}(f)=\int_\R f(b+u\theta)U_n(b+u\theta)\,du$ depends only on $(\theta,b)$ and on the continuous function
+$X_n$ on $O$, measurably. On $E_\ell$ the $\liminf$ is a limit and equals $G_\ell(f)$.
+
+(vi) Fix a compact interval $I\subset\ell$ of positive length and $n\in\N$. The argument of (i), applied to the field
+$X_m-X_n$, $m\ge n$, shows that almost surely the measures $\exp(\sigma(X_m-X_n)-\sigma^2(m-n)/2)\,\Hd^1_\ell$ converge
+vaguely as $m\to\infty$ to a measure $G^{[n]}_\ell$. Since $U_m=U_n\exp(\sigma(X_m-X_n)-\sigma^2(m-n)/2)$ and $U_n$ is
+continuous, $G_\ell(dx)=U_n(x)\,G^{[n]}_\ell(dx)$ almost surely. As $U_n$ is continuous and positive on $I$, the
+events $\{G_\ell(I)=0\}$ and $A_n=\{G^{[n]}_\ell(I)=0\}$ agree almost surely. The event $A_n$ is measurable with respect to
+the increments $X_m-X_{m-1}$, $m>n$. So $\{G_\ell(I)=0\}$ agrees almost surely with $\bigcap_{N}\bigcup_{n\ge N}A_n$,
+which lies in the tail $\sigma$-algebra of the independent sequence $(X_m-X_{m-1})_{m\ge1}$. By Kolmogorov's zero--one
+law, $\Pp(G_\ell(I)=0)\in\{0,1\}$. By (ii), $\E[G_\ell(I)]=\Hd^1(I)>0$, so $\Pp(G_\ell(I)=0)=0$. Every nonempty open
+interval of $\ell$ contains one of the countably many compact intervals with rational endpoints (in the coordinate $u$),
+which proves (vi).
+\end{proof}
+
+For a segment $L\subset\ell$ we use the restriction $G_\ell|_L$. Put $w^L_j(x)=\max(0,1-j\,\mathrm{dist}(x,L))$; it is
+continuous in $(x,L)$ and decreases to $\mathbf 1_L$. For $f\in\Cc$ vanishing outside an open set $O$, the function
+$fw^L_j$ also vanishes outside $O$. Put $G^O_{\ell,L}(f)=\liminf_jG^O_\ell(fw^L_j)$. It is jointly measurable in
+$(L,X|_O)$, and on $E_\ell$ it equals $\lim_jG_\ell(fw^L_j)=G_\ell(f\mathbf 1_L)$ by dominated convergence.
+
+\begin{lemma}\label{lem:linescale}
+Fix $t\ge0$ and $\lambda=e^t$. Let $G^{(t)}_{\ell'}$ be the line chaos built from the field $X^{(t)}$ of
+Lemma~\ref{lem:split}. For each line $\ell$, almost surely
+\begin{gather*}
+G_\ell(dx)=\lambda^{-1}U_t(x)\,\bigl(G^{(t)}_{\lambda\ell}\bigr)_\lambda(dx),\quad\text{that is,}\\
+G_\ell(f)=\lambda^{-1}\int f(y/\lambda)\,U_t(y/\lambda)\,G^{(t)}_{\lambda\ell}(dy)\quad
+(f\in\Cc).
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+For $s\ge0$ we have $U_{t+s}(x)=U_t(x)\,U^{(t)}_s(\lambda x)$ with $U^{(t)}_s(y)=\exp(\sigma X^{(t)}_s(y)-\sigma^2s/2)$.
+The map $x\mapsto\lambda x$ sends $\Hd^1_\ell$ to $\lambda^{-1}\Hd^1_{\lambda\ell}$. Hence
+\[
+G_{\ell,t+s}(f)=\lambda^{-1}\int f(y/\lambda)\,U_t(y/\lambda)\,G^{(t)}_{\lambda\ell,s}(dy).
+\]
+Let $s=n\to\infty$ through the integers. By Lemma~\ref{lem:split} and Lemma~\ref{lem:line}(i) for $X^{(t)}$ and the
+line $\lambda\ell$, almost surely $G^{(t)}_{\lambda\ell,n}$ converges vaguely to $G^{(t)}_{\lambda\ell}$. The function
+$y\mapsto f(y/\lambda)U_t(y/\lambda)$ is continuous with compact support, so the right side converges almost surely to
+$\lambda^{-1}\int f(y/\lambda)U_t(y/\lambda)\,G^{(t)}_{\lambda\ell}(dy)$. The left side converges in $L^2$ to
+$G_\ell(f)$ by Lemma~\ref{lem:line}(i). So the two limits agree almost surely for each $f\in\mathcal C$, and both sides
+are Radon measures in $f$.
+\end{proof}
+
+\section{The construction}\label{sec:construction}
+
+\begin{lemma}\label{lem:param}
+Let $d\ge2$, $0<\alpha<1$, $0<\sigma<1$, $\gamma=\alpha\sigma$, and $H$ as in Theorem~\ref{thm:main}. Then
+\begin{enumerate}
+\item[(i)] $H-d=(1-\alpha)(d/\alpha-\sigma^2/2)>0$;
+\item[(ii)] $\alpha(H-1)-(d-1)=(1-\alpha)(1-\alpha\sigma^2/2)>0$, so $\beta=(d-1)/(H-1)$ satisfies $0<\beta<\alpha<1$;
+\item[(iii)] for $\omega_t=\sigma X_t-(H+\sigma^2/2)t$ and $t>0$, $\E[e^{q\omega_t(x)}]=e^{-dt}$ holds exactly for
+$q\in\{\alpha,\,2d/(\alpha\sigma^2)\}$, and $2d/(\alpha\sigma^2)>1$;
+\item[(iv)] $\alpha\omega_t-\E[\alpha\omega_t]=\gamma X_t$ and $\gamma^2<2d$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+From the definition, $\alpha H=d+\alpha^2\sigma^2/2-\alpha\sigma^2/2$. (i) $H-d=d(1-\alpha)/\alpha-\sigma^2(1-\alpha)/2$,
+and $d/\alpha>2>\sigma^2/2$. (ii) $\alpha(H-1)-(d-1)=\alpha^2\sigma^2/2-\alpha\sigma^2/2+1-\alpha$, which factors as
+stated. Both factors are positive. Since $H>d>1$, $\beta>0$, and $\beta<\alpha$ is the inequality in (ii). (iii)
+$\E[e^{q\omega_t}]=\exp(t[\sigma^2q^2/2-(H+\sigma^2/2)q])$, so the condition is $\sigma^2q^2/2-(H+\sigma^2/2)q+d=0$.
+At $q=\alpha$ the left side is $\alpha^2\sigma^2/2-\alpha H-\alpha\sigma^2/2+d=0$. The product of the two roots is
+$2d/\sigma^2$, so the other root is $2d/(\alpha\sigma^2)>2d>1$. (iv) $\alpha\sigma=\gamma$ and
+$\gamma^2<1<2d$.
+\end{proof}
+
+From now on $d\ge2$, $0<\alpha<1$, $0<\sigma<1$, $\gamma=\alpha\sigma$ and $H$ are fixed. Let
+$\Xi=\R^d\times(0,\infty)\times S^{d-1}$ and
+\[
+\mu(dc,dr,d\theta)=dc\;r^{-d-1}dr\;\pi(d\theta).
+\]
+Let $\Pi$ be a Poisson process on $\Xi$ with intensity $\mu$, independent of $\mathcal W$. A point $(c,r,\theta)$ gives
+the segment $L(c,r,\theta)=\{c+u\theta:|u|\le r/2\}$ of length $r$ and its carrier line $\ell(c,\theta)$. Define
+\begin{equation}\label{eq:M}
+M=\sum_{(c,r,\theta)\in\Pi}r^{H-1}\,G_{\ell(c,\theta)}\big|_{L(c,r,\theta)} .
+\end{equation}
+By (P1) and Lemma~\ref{lem:line}, almost surely every line chaos in~\eqref{eq:M} has the properties (i)--(iv) of
+Lemma~\ref{lem:line}. Also $M$ is a measurable function of $(\Pi,\mathcal W)$; we write $M=\Phi(\Pi,X)$.
+
+\begin{lemma}\label{lem:geom}
+Let $x_0\in\R^d$, $\rho>0$, $r>0$ and $\theta\in S^{d-1}$. The set of $c$ for which $L(c,r,\theta)$ meets
+$\bar B(x_0,\rho)$ has Lebesgue measure at most $V_{d-1}\rho^{d-1}(r+2\rho)$. For every Borel set $A$,
+$\int\Hd^1(L(c,r,\theta)\cap A)\,dc=r|A|$.
+\end{lemma}
+
+\begin{proof}
+If $p=c+u\theta$ with $|u|\le r/2$ lies in $\bar B(x_0,\rho)$, then the component of $c-x_0$ orthogonal to $\theta$
+equals that of $p-x_0$, which has length at most $\rho$, and $|\langle c-x_0,\theta\rangle|\le|u|+\rho\le r/2+\rho$. So
+$c$ lies in a cylinder of volume $V_{d-1}\rho^{d-1}(r+2\rho)$. For the second claim,
+$\int\Hd^1(L\cap A)\,dc=\int_{-r/2}^{r/2}\int\mathbf 1_A(c+u\theta)\,dc\,du=r|A|$.
+\end{proof}
+
+\begin{proposition}\label{prop:radon}
+Almost surely $M$ is a Radon measure without atoms. For every Borel set $A$, the part $M_{\le1}$ of~\eqref{eq:M} from
+segments with $r\le1$ satisfies $\E[M_{\le1}(A)]=|A|/(H-d)$. With positive probability $M\ne0$.
+\end{proposition}
+
+\begin{proof}
+By (P1), Lemma~\ref{lem:line}(ii) and Lemma~\ref{lem:geom},
+\begin{align*}
+\E[M_{\le1}(A)]&=\int_{S^{d-1}}\int_0^1r^{H-1}\int\Hd^1(L(c,r,\theta)\cap A)\,dc\;r^{-d-1}dr\,\pi(d\theta)\\
+&=|A|\int_0^1r^{H-d-1}dr=\frac{|A|}{H-d},
+\end{align*}
+which is finite by Lemma~\ref{lem:param}(i). Fix $j\in\N$. By Lemma~\ref{lem:geom}, the number of points of $\Pi$ with
+$r>1$ whose segment meets $\bar B(0,j)$ is Poisson with mean at most
+$\int_1^\infty V_{d-1}j^{d-1}(r+2j)r^{-d-1}dr<\infty$, because $d\ge2$. So it is almost surely finite. Each of these
+segments contributes $r^{H-1}G_\ell(\bar B(0,j))<\infty$. Hence $M(\bar B(0,j))<\infty$ almost surely for every $j$, and
+$M$ is a Radon measure. For every $x$, $M(\{x\})=\sum r^{H-1}G_\ell(\{x\}\cap L)=0$ because no line chaos in~\eqref{eq:M}
+has atoms. Finally $\E[M_{\le1}(B(0,1))]>0$, so $M\ne0$ with positive probability.
+\end{proof}
+
+\begin{remark}\label{rem:sphere}
+Almost surely $M(\partial B(x,\rho))=0$ for all $x$ and $\rho>0$: a segment meets a sphere in at most two points, and the
+line chaoses have no atoms. Also $\E[M(A)]=\infty$ for every Borel $A$ with $|A|>0$, since segments with $r>1$
+contribute $|A|\int_1^\infty r^{H-d-1}dr=\infty$ to the mean.
+\end{remark}
+
+\begin{lemma}\label{lem:invariance}
+For every rigid motion $g(x)=\mathfrak Rx+z_0$ of $\R^d$, the image of $M$ under $g$ has the law of $M$.
+\end{lemma}
+
+\begin{proof}
+The image of $\Pi$ under $(c,r,\theta)\mapsto(\mathfrak Rc+z_0,r,\mathfrak R\theta)$ is a Poisson process with intensity $\mu$, because
+Lebesgue measure and $\pi$ are invariant. The field $(t,x)\mapsto X_t(g^{-1}x)$ has covariance
+$K_{s\wedge t}(\mathfrak R^{-1}(x-y))=K_{s\wedge t}(x-y)$, since $k$ is radial; so it has the law of $X$. Length measure is
+invariant under $g$, so the line chaos of $g\ell$ built from $X\circ g^{-1}$ is the image of $G_\ell$. Hence the image
+of $M$ is $\Phi$ applied to an input with the law of $(\Pi,X)$.
+\end{proof}
+
+\begin{proposition}\label{prop:star}
+Fix $t\ge0$ and $\lambda=e^t$, and put $\omega_t=\sigma X_t-(H+\sigma^2/2)t$. There is a random measure $M'$ with the
+law of $M$, independent of $\mathcal F_t$, such that almost surely
+\[
+M(dx)=e^{\omega_t(x)}\,M'_\lambda(dx).
+\]
+Consequently $M$ solves~\eqref{eq:star} for every $0<\varepsilon\le1$, with generator $\omega_{\ln(1/\varepsilon)}$
+and $M^\varepsilon=M'_\lambda$, $\lambda=1/\varepsilon$.
+\end{proposition}
+
+\begin{proof}
+Let $\Pi'$ be the image of $\Pi$ under $(c,r,\theta)\mapsto(\lambda c,\lambda r,\theta)$. For $F\ge0$,
+\[
+\int F(\lambda c,\lambda r,\theta)\,dc\,r^{-d-1}dr\,\pi(d\theta)=\int F(c',r',\theta)\,\lambda^{-d}dc'\,(r'/\lambda)^{-d-1}
+\lambda^{-1}dr'\,\pi(d\theta)=\int F\,d\mu,
+\]
+so $\Pi'$ is a Poisson process with intensity $\mu$. It is independent of $\mathcal W$. Put $M'=\Phi(\Pi',X^{(t)})$. By
+Lemma~\ref{lem:split}, $(\Pi',X^{(t)})$ has the law of $(\Pi,X)$ and is independent of $\mathcal F_t$. So $M'$ has the law
+of $M$ and is independent of $\mathcal F_t$.
+
+Let $(c,r,\theta)\in\Pi$, with $L=L(c,r,\theta)$ and $\ell=\ell(c,\theta)$. Then $\lambda L=L(\lambda c,\lambda r,\theta)$
+and $\lambda\ell=\ell(\lambda c,\theta)$. By (P1), the identity of Lemma~\ref{lem:linescale} holds almost surely for all
+lines of $\Pi$ at once. As an identity of measures it restricts to $L$:
+\[
+G_\ell|_L(dx)=\lambda^{-1}U_t(x)\,\bigl(G^{(t)}_{\lambda\ell}|_{\lambda L}\bigr)_\lambda(dx).
+\]
+Multiply by $r^{H-1}=\lambda^{1-H}(\lambda r)^{H-1}$ and sum over $\Pi$. All terms are nonnegative, so
+\[
+M(dx)=\lambda^{-H}U_t(x)\sum_{(c',r',\theta)\in\Pi'}(r')^{H-1}\bigl(G^{(t)}_{\ell(c',\theta)}|_{L(c',r',\theta)}
+\bigr)_\lambda(dx)=\lambda^{-H}U_t(x)\,M'_\lambda(dx).
+\]
+Finally $\lambda^{-H}U_t(x)=\exp(\sigma X_t(x)-\sigma^2t/2-Ht)=e^{\omega_t(x)}$. For the star equation, put
+$\varepsilon=1/\lambda$ and $M^\varepsilon=M'_\lambda$. Then $M^\varepsilon(A)=M'(A/\varepsilon)$, so
+$(M^\varepsilon(A))_A\eqlaw(M(A/\varepsilon))_A$, and $M^\varepsilon$ is independent of $\omega_t$, which is
+$\mathcal F_t$-measurable.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, parts (i) and (ii) except ergodicity]
+Proposition~\ref{prop:radon} shows that $M$ is a Radon measure without atoms. Proposition~\ref{prop:star} gives the
+star equation for every $0<\varepsilon\le1$. The generator has the form of Section~\ref{sec:stareq}, so the solution is
+good. Lemma~\ref{lem:param}(iii) and (iv) give the statements on $\alpha$ and $\gamma$, and $X_t$ has
+covariance~\eqref{eq:610} by Section~\ref{sec:field}. Lemma~\ref{lem:invariance} gives stationarity and isotropy.
+Ergodicity is proved in Section~\ref{sec:mixing}. Given ergodicity, the event $\{M=0\}$ is invariant under
+translations, so it has probability $0$ or $1$; by Proposition~\ref{prop:radon} it has probability $0$.
+\end{proof}
+
+\section{Decay of dependence}\label{sec:mixing}
+
+Fix $\rho>0$ and $x_1,x_2\in\R^d$ with $|x_1-x_2|=R$. Put $O_i=B(x_i,\rho)$. Let $\nu_R$ be the $\mu$-measure of the
+set of $(c,r,\theta)$ whose segment meets both $O_1$ and $O_2$. By invariance of $\mu$ under rigid motions,
+$\nu_R$ depends only on $R$ and $\rho$.
+
+\begin{lemma}\label{lem:nuR}
+If $R\ge6\rho+1$, then $\nu_R\le C_0R^{-2(d-1)}$ with
+\[
+C_0=C_0(d,\rho)=\frac{2\sqrt3}{d-1}\cdot\frac{V_{d-1}^2}{|S^{d-1}|}\cdot\Bigl(\frac{9\rho^2}{2}\Bigr)^{d-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+By invariance we may take $x_1=0$ and $x_2=Re_1$. Suppose $L(c,r,\theta)$ meets $O_1$ at $p_1$ and $O_2$ at $p_2$.
+Then $r\ge|p_2-p_1|>R-2\rho$. Write $\theta=\theta_1e_1+\theta'$ with $\theta'\perp e_1$, and $p_2-p_1=\tau\theta$ with
+$|\tau|=|p_2-p_1|>R-2\rho$. The component of $p_2-p_1=Re_1+(p_2-Re_1)-p_1$ orthogonal to $e_1$ has length less than
+$2\rho$. So $|\theta'|<\eta$ with $\eta=2\rho/(R-2\rho)$. Since $R\ge6\rho+1$, we have $R-2\rho\ge2R/3$ and
+$R-2\rho>4\rho$, so $\eta\le3\rho/R$ and $\eta<1/2$.
+
+The set $\{\theta\in S^{d-1}:|\theta'|<\eta\}$ consists of two caps. Each cap is the graph
+$\theta=(\pm\sqrt{1-|\theta'|^2},\theta')$ over the ball $|\theta'|<\eta$ in $\R^{d-1}$, with surface element
+$(1-|\theta'|^2)^{-1/2}d\theta'\le(2/\sqrt3)\,d\theta'$. So its $\pi$-measure is at most
+$(4/\sqrt3)V_{d-1}\eta^{d-1}/|S^{d-1}|$. For fixed $(r,\theta)$, the centres $c$ with $L(c,r,\theta)$ meeting $O_1$ form
+a set of measure at most $V_{d-1}\rho^{d-1}(r+2\rho)$ by Lemma~\ref{lem:geom}. With $a=R-2\rho$,
+\[
+\int_a^\infty(r+2\rho)r^{-d-1}dr=\frac{a^{1-d}}{d-1}+\frac{2\rho\,a^{-d}}{d}\le a^{1-d}\Bigl(\frac1{d-1}+\frac1{2d}\Bigr)\le
+\frac{3}{2(d-1)}\Bigl(\frac{3}{2R}\Bigr)^{d-1},
+\]
+using $2\rho/a\le1/2$ and $a\ge2R/3$. Multiplying the three bounds gives
+\[
+\nu_R\le\frac{4}{\sqrt3}\frac{V_{d-1}}{|S^{d-1}|}\Bigl(\frac{3\rho}R\Bigr)^{d-1}\cdot V_{d-1}\rho^{d-1}\cdot
+\frac{3}{2(d-1)}\Bigl(\frac3{2R}\Bigr)^{d-1}=C_0R^{-2(d-1)}.\qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:tv}
+If $R\ge6\rho+1$, the total variation distance between the law of $(M|_{O_1},M|_{O_2})$ and the product of the laws of
+$M|_{O_1}$ and $M|_{O_2}$ is at most $1-e^{-2\nu_R}\le2C_0R^{-2(d-1)}$.
+\end{proposition}
+
+\begin{proof}
+Split $\Pi$ into its restrictions $\Pi_{12}$, $\Pi_1$, $\Pi_2$ to the sets of points whose segment meets both windows,
+only $O_1$, and only $O_2$. These are independent Poisson processes by (P2), and $\Pi_{12}$ has mean total mass
+$\nu_R$. A segment contributes to $M|_{O_i}$ only if it meets $O_i$.
+
+We first write $M|_{O_i}$ as a function of local data. Fix a countable set $\mathcal C_i\subset\Cc^+$ of functions
+vanishing outside $O_i$ that determines Radon measures on $O_i$, as $\mathcal C$ does on $\R^d$ (Section~\ref{sec:setting}).
+The $\sigma$-algebra generated by $M|_{O_i}$ is generated by the numbers $M(f)$, $f\in\mathcal C_i$. For a countable set
+$\Pi'$ of points of $\Xi$, define
+\[
+\Phi_i(X|_{O_i},\Pi')=\Bigl(\sum_{(c,r,\theta)\in\Pi'}r^{H-1}G^{O_i}_{\ell(c,\theta),L(c,r,\theta)}(f)\Bigr)_{f\in\mathcal C_i},
+\]
+with $G^{O}_{\ell,L}$ from the remark after Lemma~\ref{lem:line}. This is a measurable function. The indicator that
+$G^{O_i}_{\ell,L}(f)\ne G_\ell(f\mathbf 1_L)$ for some $f\in\mathcal C_i$ is jointly measurable in the point and the
+field, and for each fixed point it vanishes almost surely, because $\Pp(E_\ell)=1$. By (P1) it vanishes almost surely
+for all points of $\Pi$ at once. Segments that do not meet $O_i$ contribute $0$ to $M(f)$ for $f\in\mathcal C_i$. Hence
+almost surely
+\[
+(M(f))_{f\in\mathcal C_1}=\Phi_1\bigl(X|_{O_1},\Pi_1+\Pi_{12}\bigr),\qquad
+(M(f))_{f\in\mathcal C_2}=\Phi_2\bigl(X|_{O_2},\Pi_2+\Pi_{12}\bigr).
+\]
+Below we identify $M|_{O_i}$ with $(M(f))_{f\in\mathcal C_i}$. For $x\in O_1$ and $y\in O_2$ we have $|x-y|>R-2\rho\ge1$, so
+$\E[X_s(x)X_t(y)]=K_{s\wedge t}(x-y)=0$ by (K1). The family $(X|_{O_1},X|_{O_2})$ is jointly Gaussian, so $X|_{O_1}$
+and $X|_{O_2}$ are independent.
+
+Let $\Pi_{12}'$ be a copy of $\Pi_{12}$ independent of everything else, and put $A_1=M|_{O_1}$ and
+$A_2=\Phi_2(X|_{O_2},\Pi_2+\Pi'_{12})$. The six objects $X|_{O_1},X|_{O_2},\Pi_1,\Pi_2,\Pi_{12},\Pi'_{12}$ are
+independent. So $A_1$ and $A_2$ are independent, and $A_2$ has the law of $M|_{O_2}$. Thus $(A_1,A_2)$ has the product
+law. On the event that $\Pi_{12}$ and $\Pi'_{12}$ are both empty, $(A_1,A_2)=(M|_{O_1},M|_{O_2})$ almost surely. So for
+every measurable set $E$,
+\[
+\bigl|\Pp((M|_{O_1},M|_{O_2})\in E)-\Pp((A_1,A_2)\in E)\bigr|\le\Pp(\Pi_{12}\ne\emptyset\text{ or }\Pi'_{12}\ne
+\emptyset)=1-e^{-2\nu_R}.
+\]
+Finally $1-e^{-2\nu_R}\le2\nu_R$, and Lemma~\ref{lem:nuR} applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, part (iii), and ergodicity]
+Put $C=\max\bigl(2C_0,(6\rho+1)^{2(d-1)}\bigr)$. For $R\ge6\rho+1$ use Proposition~\ref{prop:tv}. For $R<6\rho+1$ the
+bound $CR^{-2(d-1)}>1$ is trivial. The function $x\mapsto\min(1,C|x|^{-2(d-1)})$ is integrable on $\R^d$ exactly when
+$2(d-1)>d$, that is, $d\ge3$.
+
+For ergodicity, write $\mathrm{sh}_xM$ for the translate $A\mapsto M(A+x)$. Let $\mathcal A_j$ be the $\sigma$-algebra on Radon
+measures generated by $\nu\mapsto\nu(f)$, $f\in\Cc(B(0,j))$. The union $\bigcup_j\mathcal A_j$ is an algebra that generates
+the $\sigma$-algebra of random measures. Let $E,E'\in\mathcal A_j$. The event $\{M\in E\}$ depends only on
+$M|_{B(0,j)}$, and $\{\mathrm{sh}_xM\in E'\}$ depends only on $M|_{B(x,j)}$. By Proposition~\ref{prop:tv} with $\rho=j$ and
+stationarity,
+\[
+\bigl|\Pp(M\in E,\,\mathrm{sh}_xM\in E')-\Pp(M\in E)\Pp(M\in E')\bigr|\le2\nu_{|x|}\longrightarrow0\qquad(|x|\to\infty).
+\]
+For general measurable $E,E'$ and $\epsilon_1>0$ choose $E_0,E'_0$ in the algebra with $\Pp(M\in E\triangle
+E_0)<\epsilon_1$ and $\Pp(M\in E'\triangle E'_0)<\epsilon_1$. By stationarity $\Pp(\mathrm{sh}_xM\in E'\triangle
+E'_0)<\epsilon_1$, so the left side above changes by at most $4\epsilon_1$. Hence $\Pp(M\in E,\mathrm{sh}_xM\in E')\to\Pp(M\in E)\Pp(M\in E')$, that is, $M$ is mixing. If $E$ is
+invariant under all translations, this gives $\Pp(M\in E)=\Pp(M\in E)^2$. So $M$ is ergodic.
+\end{proof}
+
+The dependence between distant windows does not vanish at any finite distance.
+
+\begin{proposition}\label{prop:tvlower}
+Let $\rho>0$ and $R>2\rho$. Then $\nu_R>0$, and the total variation distance between the law of $(M|_{O_1},M|_{O_2})$
+and the product of the laws of $M|_{O_1}$ and $M|_{O_2}$ is at least $1-e^{-\nu_R}>0$.
+\end{proposition}
+
+\begin{proof}
+Take $x_1=0$ and $x_2=Re_1$, and let $\theta'$ be the component of $\theta$ orthogonal to $e_1$. Consider the points
+$(c,r,\theta)$ with $|c-Re_1/2|<\rho/2$, $\theta_1>0$, $|\theta'|<\rho/R$ and $r>R+2\rho$. The distance from $x_i$ to
+the carrier line is at most $|c-Re_1/2|+(R/2)|\theta'|<\rho$, and the foot of the perpendicular from $x_i$ lies at
+distance at most $R/2+\rho<r/2$ from $c$ along the line. So these segments meet both $O_1$ and $O_2$. The set has
+positive $\mu$-measure, so $\nu_R>0$.
+
+For finite diffuse measures $\nu_1,\nu_2$ on $\R^d$ put
+\[
+\mathcal Q(\nu_1,\nu_2)=\int\mathbf 1_{\mathcal D}(x,y,x',y')\,\nu_1(dx)\,\nu_1(dy)\,\nu_2(dx')\,\nu_2(dy'),
+\]
+where $\mathcal D$ is the Borel set of quadruples with $x\ne y$, $x'\ne y'$ and $x',y'$ on the line $\overline{xy}$ through $x$ and $y$.
+By a monotone class argument $\mathcal Q$ is a measurable function of $(\nu_1,\nu_2)$. Since $\nu_2$ is diffuse,
+\[
+\mathcal Q(\nu_1,\nu_2)=\iint_{x\ne y}\nu_2\bigl(\overline{xy}\bigr)^2\,\nu_1(dx)\,\nu_1(dy).
+\]
+If $\nu_2(\ell)=0$ for all lines except a countable set $\{\ell_i\}$ of distinct lines, then, since $\nu_1$ is diffuse,
+$\mathcal Q(\nu_1,\nu_2)=\sum_i\nu_2(\ell_i)^2\nu_1(\ell_i)^2$.
+
+We use two facts about $M$. First, $M(\ell')=0$ for every line $\ell'$ that is not the carrier of a point of $\Pi$:
+$\ell'$ meets each carrier line in at most one point, and the line chaoses have no atoms. Second, if a segment
+$L=L(c,r,\theta)$ of $\Pi$ meets an open ball $O$, then $L\cap O$ contains a nonempty open interval of its carrier
+$\ell$. By Lemma~\ref{lem:line}(vi) and (P1), almost surely $M(\ell\cap O)\ge r^{H-1}G_\ell(L\cap O)>0$ for all such
+segments.
+
+Joint law: take $\nu_i=M|_{O_i}$, which are finite and diffuse. If $\Pi$ has a point whose segment meets both
+$O_1$ and $O_2$, with carrier $\ell$, then $\nu_1(\ell)>0$ and $\nu_2(\ell)>0$. Restricting the integral to $x,y\in\ell$
+gives $\mathcal Q(\nu_1,\nu_2)\ge\nu_2(\ell)^2\nu_1(\ell)^2>0$. So $\Pp(\mathcal Q(M|_{O_1},M|_{O_2})>0)\ge1-e^{-\nu_R}$.
+
+Product law: let $(\tilde\Pi,\tilde{\mathcal W})$ be an independent copy of $(\Pi,\mathcal W)$, with measure $\tilde
+M$. Then $(M|_{O_1},\tilde M|_{O_2})$ has the product law. By the first fact, $\tilde M|_{O_2}$ charges only carrier
+lines of $\tilde\Pi$, and $M|_{O_1}$ only carrier lines of $\Pi$. For a fixed line $\ell_0$, the set of points of $\Xi$
+with carrier $\ell_0$ has $\mu$-measure $0$, because their centres lie on $\ell_0$ and $d\ge2$. By (P1) applied to
+$\tilde\Pi$, which is independent of $\Pi$, almost surely no carrier line of $\tilde\Pi$ is a carrier line of $\Pi$. So
+$\mathcal Q(M|_{O_1},\tilde M|_{O_2})=0$ almost surely.
+
+The event $\{\mathcal Q>0\}$ thus has probability at least $1-e^{-\nu_R}$ under the joint law and $0$ under the product law.
+\end{proof}
+
+Together with Proposition~\ref{prop:tv}, $1-e^{-\nu_R}\le\dTV\le1-e^{-2\nu_R}$ for $R\ge6\rho+1$, where $\dTV$ is the
+distance in Proposition~\ref{prop:tv}.
+
+\section{The tail of the mass}\label{sec:tail}
+
+In this section $\beta=(d-1)/(H-1)$, so $0<\beta<\alpha<1$ by Lemma~\ref{lem:param}(ii). For a point $(c,r,\theta)$ of
+$\Pi$ write $\varsigma=\langle c,\theta\rangle$ and $b=c-\varsigma\theta\in\theta^\perp$, so that $\ell(c,\theta)=(\theta,b)$. For fixed
+$\theta$ the map $(b,\varsigma)\mapsto b+\varsigma\theta$ preserves Lebesgue measure, so $\mu(dc,dr,d\theta)=\Hd^{d-1}(db)\,d\varsigma\,
+r^{-d-1}dr\,\pi(d\theta)$. The chord of $\ell=(\theta,b)$ in $\bar B_1$ is $\{b+u\theta:|u|^2\le1-|b|^2\}$. It is
+contained in $\{b+u\theta:|u|\le1\}$, it is empty when $|b|>1$, and its length is at most $2$. Since
+$\int\Hd^1(\ell\cap A)\,d\ell=|A|$, we have $\int\Hd^1(\ell\cap\bar B_1)\,d\ell=|\bar B_1|$.
+
+For a point of $\Pi$ define the true contribution $\xi=r^{H-1}G_\ell(\bar B_1\cap L)$ and the proxy contribution
+$\zeta=r^{H-1}G_\ell(\bar B_1)\mathbf 1_{\{|\varsigma|\le r/2\}}$. Then $M(\bar B_1)=\sum_\Pi\xi$. Put
+\[
+Y=\sum_{(c,r,\theta)\in\Pi}\zeta,\qquad J=\int G_\ell(\bar B_1)^\beta\,d\ell .
+\]
+
+\begin{lemma}\label{lem:J}
+$0<\E[J]\le2^\beta V_{d-1}$.
+\end{lemma}
+
+\begin{proof}
+By joint measurability and Fubini's theorem, $\E[J]=\int\E[G_\ell(\bar B_1)^\beta]\,d\ell$. By Jensen's inequality and
+Lemma~\ref{lem:line}(ii), $\E[G_\ell(\bar B_1)^\beta]\le\Hd^1(\ell\cap\bar B_1)^\beta\le2^\beta$, and the term
+vanishes for $|b|>1$. The set of lines with $|b|\le1$ has $d\ell$-measure $V_{d-1}$. For $|b|<1$ the chord has positive
+length, so $G_\ell(\bar B_1)$ has positive mean and $\E[G_\ell(\bar B_1)^\beta]>0$.
+\end{proof}
+
+\begin{lemma}\label{lem:Y}
+Let $S$ be the sum of the points of a Poisson process on $(0,\infty)$ with intensity $\beta y^{-\beta-1}dy/(d-1)$,
+independent of $J$. Then $Y\eqlaw J^{1/\beta}S$.
+\end{lemma}
+
+\begin{proof}
+Condition on $\mathcal W$. Then $\Pi$ is still a Poisson process with intensity $\mu$, and $\zeta$ is a measurable
+function of the point. For $y>0$,
+\[
+\mu(\zeta>y)=\int d\ell\int_0^\infty\mathbf 1\{r^{H-1}G_\ell(\bar B_1)>y\}\Bigl(\int\mathbf 1_{\{|\varsigma|\le r/2\}}d\varsigma\Bigr)
+r^{-d-1}dr .
+\]
+The inner $\varsigma$-integral equals $r$. If $G=G_\ell(\bar B_1)>0$, then
+\[
+\int_{(y/G)^{1/(H-1)}}^\infty r^{-d}\,dr=\frac{(y/G)^{-(d-1)/(H-1)}}{d-1}=\frac{G^\beta y^{-\beta}}{d-1}.
+\]
+Hence
+$\mu(\zeta>y)=Jy^{-\beta}/(d-1)$, which is almost surely finite since $\E[J]<\infty$ (Lemma~\ref{lem:J}). By (P3), given $\mathcal W$ the positive values
+of $\zeta$ form a Poisson process on $(0,\infty)$ whose intensity has tail $y\mapsto Jy^{-\beta}/(d-1)$. When $J>0$
+this is the image of the intensity $\beta y^{-\beta-1}dy/(d-1)$, whose tail is $y^{-\beta}/(d-1)$, under the map
+$y\mapsto J^{1/\beta}y$. So, given $\mathcal W$, $Y$ has the law of $J^{1/\beta}S$; this also holds when $J=0$, since
+then $Y=0$. The conditional law depends on $\mathcal W$ only through $J$, which proves the claim.
+\end{proof}
+
+The variable $S$ is finite: it has finitely many points above $1$, and the points below $1$ have mean sum
+$\int_0^1\beta y^{-\beta}dy/(d-1)<\infty$.
+
+\begin{remark}
+Equivalently, by the Laplace functional of a Poisson process and the substitution $w=u\,r^{H-1}G_\ell(\bar B_1)$,
+\[
+-\ln\E\bigl[e^{-uY}\bigm|\mathcal W\bigr]=\int d\ell\int_0^\infty r^{-d}\bigl(1-e^{-ur^{H-1}G_\ell(\bar B_1)}\bigr)dr
+=u^\beta\,\frac{\Gamma(1-\beta)}{d-1}\,J ,
+\]
+because $\int_0^\infty(1-e^{-w})w^{-\beta-1}dw=\Gamma(1-\beta)/\beta$ and $\beta(H-1)=d-1$. So $S$ is a positive
+$\beta$-stable variable.
+\end{remark}
+
+\begin{lemma}\label{lem:S}
+$\lim_{v\to\infty}v^\beta\Pp(S>v)=1/(d-1)$, and $C_S=\sup_{v>0}v^\beta\Pp(S>v)<\infty$.
+\end{lemma}
+
+\begin{proof}
+The intensity of the points of $S$ gives mass $y^{-\beta}/(d-1)$ to $(y,\infty)$. Lower bound: $S>v$ if some point
+exceeds $v$, so $\Pp(S>v)\ge1-\exp(-v^{-\beta}/(d-1))\ge v^{-\beta}/(d-1)-v^{-2\beta}/(2(d-1)^2)$.
+
+Upper bound: fix $0<\epsilon<1/2$. Let $S_{\le}$ and $S_>$ be the sums of the points at
+most $\epsilon^3v$ and above $\epsilon^3v$. The number of points above $\epsilon^3v$ is Poisson with mean
+$m_v=(\epsilon^3v)^{-\beta}/(d-1)$, so the event $E_1$ that there are at least two such points has probability at most
+$m_v^2$. Next,
+\[
+\E[S_\le]=\frac{\beta(\epsilon^3v)^{1-\beta}}{(1-\beta)(d-1)},\qquad
+\mathrm{Var}(S_\le)=\int_0^{\epsilon^3v}y^2\,\frac{\beta y^{-\beta-1}}{d-1}\,dy=\frac{\beta(\epsilon^3v)^{2-\beta}}{(2-\beta)(d-1)}.
+\]
+For $v$ large, $\E[S_\le]\le\epsilon v/2$ since $\beta>0$. Then Chebyshev's inequality bounds the probability of
+$E_2=\{S_\le>\epsilon v\}$ by
+$4\mathrm{Var}(S_\le)/(\epsilon v)^2\le4\epsilon^{3(2-\beta)}\epsilon^{-2}v^{-\beta}/(d-1)=4\epsilon^{4-3\beta}v^{-\beta}/(d-1)$.
+Outside $E_1\cup E_2$, the event $S>v$ forces exactly one point above $\epsilon^3v$, and this point exceeds $(1-\epsilon)v$.
+That has probability at most $((1-\epsilon)v)^{-\beta}/(d-1)$. So
+\[
+\limsup_{v\to\infty}v^\beta\Pp(S>v)\le\frac{(1-\epsilon)^{-\beta}+4\epsilon^{4-3\beta}}{d-1}.
+\]
+Since $4-3\beta>0$, letting $\epsilon\to0$ gives the limit. For the second claim, choose $v_0$ with
+$v^\beta\Pp(S>v)\le2/(d-1)$ for $v\ge v_0$; for $v<v_0$ use $v^\beta\Pp(S>v)\le v_0^\beta$.
+\end{proof}
+
+\begin{lemma}\label{lem:Ytail}
+$\lim_{v\to\infty}v^\beta\Pp(Y>v)=\E[J]/(d-1)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:Y}, $\Pp(Y>v)=\E[\bar F(vJ^{-1/\beta})\mathbf 1_{\{J>0\}}]$ with $\bar F(y)=\Pp(S>y)$. On $\{J>0\}$,
+\[
+v^\beta\bar F(vJ^{-1/\beta})=J\,(vJ^{-1/\beta})^\beta\,\bar F(vJ^{-1/\beta}),
+\]
+which tends to $J/(d-1)$ by Lemma~\ref{lem:S} and is at most $C_SJ$. Since $\E[J]<\infty$ by Lemma~\ref{lem:J},
+dominated convergence gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:compare}
+Let $\beta<q<\min(1,d/(H-1))$; this interval is nonempty since $\beta<1$ and $\beta<d/(H-1)$. There are random variables
+$D_1,D_2\ge0$ with $|M(\bar B_1)-Y|\le D_1+D_2$, $\E[D_1]<\infty$ and $\E[D_2^q]<\infty$.
+\end{lemma}
+
+\begin{proof}
+Consider one point of $\Pi$. Let $r>1$. The chord lies in $\{b+u\theta:|u|\le1\}$, and
+$L=\{b+u\theta:|u-\varsigma|\le r/2\}$. If $|\varsigma|\le r/2-1$, then $L$ contains the chord, so $\xi=r^{H-1}G_\ell(\bar B_1)=\zeta$;
+here we use that $G_\ell$ is carried by $\ell$. If $|\varsigma|\ge r/2+1$, then $|u|\le1$ and $|u-\varsigma|\le r/2$ force $|u|=1$ and
+$|u-\varsigma|=r/2$, so $L$ meets the chord in at most one point; as $G_\ell$ has no atoms, $\xi=0$, and $\zeta=0$ since
+$|\varsigma|>r/2$. Otherwise $\bigl||\varsigma|-r/2\bigr|<1$, and $0\le\xi,\zeta\le r^{H-1}G_\ell(\bar B_1)$. Put
+\[
+D_1=\sum_{r\le1}(\xi+\zeta),\qquad D_2=\sum_{r>1,\ ||\varsigma|-r/2|<1}r^{H-1}G_\ell(\bar B_1).
+\]
+Then $|M(\bar B_1)-Y|\le\sum|\xi-\zeta|\le D_1+D_2$.
+
+By Proposition~\ref{prop:radon}, $\E\sum_{r\le1}\xi=|\bar B_1|/(H-d)$. By (P1) and Lemma~\ref{lem:line}(ii),
+\[
+\E\sum_{r\le1}\zeta=\int d\ell\int_0^1r\cdot r^{H-1}\,\Hd^1(\ell\cap\bar B_1)\,r^{-d-1}dr=\frac{|\bar B_1|}{H-d}.
+\]
+So $\E[D_1]<\infty$. Since $y\mapsto y^q$ is subadditive on $[0,\infty)$ for $q\le1$, (P1), Jensen's inequality and the
+fact that the set $\{\varsigma:||\varsigma|-r/2|<1\}$ has length at most $4$ give
+\[
+\E[D_2^q]\le\E\sum_{r>1,\ ||\varsigma|-r/2|<1}r^{(H-1)q}G_\ell(\bar B_1)^q\le4\cdot2^qV_{d-1}\int_1^\infty r^{(H-1)q-d-1}dr
+<\infty,
+\]
+because $(H-1)q<d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tail}]
+Lemma~\ref{lem:param}(ii) gives $0<\beta<\alpha<1$. Fix $\epsilon\in(0,1)$. By Lemma~\ref{lem:compare} and Markov's
+inequality,
+\[
+\Pp\bigl(|M(\bar B_1)-Y|>\epsilon v\bigr)\le\frac{2\E[D_1]}{\epsilon v}+\frac{2^q\E[D_2^q]}{(\epsilon v)^q}
+=o(v^{-\beta}),
+\]
+since $1>\beta$ and $q>\beta$. Now
+\begin{align*}
+\Pp(Y>(1+\epsilon)v)-\Pp(|M(\bar B_1)-Y|>\epsilon v)&\le\Pp(M(\bar B_1)>v)\\
+&\le\Pp(Y>(1-\epsilon)v)+\Pp(|M(\bar B_1)-Y|>\epsilon v).
+\end{align*}
+Multiply by $v^\beta$ and use Lemma~\ref{lem:Ytail}. The $\liminf$ and $\limsup$ of $v^\beta\Pp(M(\bar B_1)>v)$ lie
+between $(1+\epsilon)^{-\beta}\E[J]/(d-1)$ and $(1-\epsilon)^{-\beta}\E[J]/(d-1)$. Let $\epsilon\to0$. The constant
+$\E[J]/(d-1)$ lies in $(0,\infty)$ by Lemma~\ref{lem:J}. Finally, the limit gives $c>0$ and $v_0$ with
+$\Pp(M(\bar B_1)>v)\ge cv^{-\beta}$ for $v\ge v_0$, so for $p\ge\beta$,
+$\E[M(\bar B_1)^p]=\int_0^\infty pv^{p-1}\Pp(M(\bar B_1)>v)\,dv\ge\int_{v_0}^\infty pcv^{p-\beta-1}dv=\infty$.
+\end{proof}
+
+\section{The first case without moment assumptions}\label{sec:branch1}
+
+In this section $d\ge1$, $k$ is as in Section~\ref{sec:field}, $0<\gamma_0^2<2d$, and $W_t$, $Z_t$, $Z$ are as in
+Section~\ref{sec:gmc}. For a random measure $N$ independent of $\mathcal W$, $t\ge0$ and $f\in\Cc$ put
+\[
+T_t(N)(f)=e^{-dt}\int f(e^{-t}y)\,W_t(e^{-t}y)\,N(dy).
+\]
+With $\omega_t=\gamma_0 X_t-(d+\gamma_0^2/2)t$ and $\lambda=e^t$ one has $e^{\omega_t}=e^{-dt}W_t$, and so
+$\int f(x)e^{\omega_t(x)}N_\lambda(dx)=T_t(N)(f)$. If $N$ has the law of a solution $M$ as in
+Theorem~\ref{thm:branch1}, the pair $(\omega_t,N_\lambda)$ has the law of $(\omega_\varepsilon,M^\varepsilon)$
+in~\eqref{eq:star} with $\varepsilon=e^{-t}$. Hence
+\begin{equation}\label{eq:Tfixed}
+T_t(M')\eqlaw M\qquad(t\in\N)
+\end{equation}
+for a copy $M'$ of $M$ independent of $\mathcal W$. For a measurable function $g\ge0$ on $\R^d$, random or not, we also write
+$T_t(g)(f)=e^{-dt}\int f(e^{-t}y)W_t(e^{-t}y)g(y)\,dy=\int f(x)W_t(x)g(e^tx)\,dx$. For $f\in\Cc$ let $F$ be its support,
+$F_1$ the closed $1$-neighbourhood of $F$, and $\varpi_f(\delta)=\sup_{|x-x'|\le\delta}|f(x)-f(x')|$.
+
+\begin{lemma}\label{lem:transl}
+Let $v\ge0$, $0<a\le1$ and $|x-y|\le ae^{-v}$. Then $\E|W_v(x)-W_v(y)|\le\tau(a)$, where
+$\tau(a)=2\sqrt2\,(1-e^{-\gamma_0^2\chi(a)/4})^{1/2}$. In particular $\tau(a)\to0$ as $a\to0$.
+\end{lemma}
+
+\begin{proof}
+$\E[\sqrt{W_v(x)W_v(y)}]=\exp\bigl(\gamma_0^2\mathrm{Var}(X_v(x)+X_v(y))/8-\gamma_0^2v/2\bigr)=\exp(-\gamma_0^2(v-K_v(x-y))/4)$.
+By (K4), $v-K_v(x-y)\le\chi(e^v|x-y|)\le\chi(a)$. Since $\E W_v=1$,
+$\E(\sqrt{W_v(x)}-\sqrt{W_v(y)})^2=2-2\E\sqrt{W_v(x)W_v(y)}\le2(1-e^{-\gamma_0^2\chi(a)/4})$ and
+$\E(\sqrt{W_v(x)}+\sqrt{W_v(y)})^2\le4$. The Cauchy--Schwarz inequality applied to
+$|W_v(x)-W_v(y)|=|\sqrt{W_v(x)}-\sqrt{W_v(y)}|\,(\sqrt{W_v(x)}+\sqrt{W_v(y)})$ gives the bound. By (K4),
+$\chi(a)\le C_ka^2/2\to0$.
+\end{proof}
+
+\begin{lemma}\label{lem:last}
+Let $g$ be a measurable stationary random field with $0\le g\le\Lambda$, independent of $\mathcal W$. Let $f\in\Cc$ and
+$Q\in\N$. As $t\to\infty$ through the integers,
+\[
+\int f(x)\bigl(W_t(x)-W_{t-Q}(x)\bigr)g(e^tx)\,dx\longrightarrow0\quad\text{in probability.}
+\]
+\end{lemma}
+
+\begin{proof}
+Put $v=t-Q$ and $V(x)=\exp(\gamma_0(X_t-X_v)(x)-\gamma_0^2Q/2)$, so $W_t=W_vV$. Let $\mathcal G$ be generated by $g$ and
+$\mathcal F_v$. The field $V$ is independent of $\mathcal G$, $\E V(x)=1$, and by (K3)
+\[
+\mathrm{Cov}(V(x),V(y))=e^{\gamma_0^2(K_t-K_v)(x-y)}-1\in[0,e^{\gamma_0^2Q}-1],
+\]
+which vanishes for $|x-y|\ge e^{-v}$. The integral in the statement is $\int fW_vg(e^t\cdot)(V-1)\,dx$, so its
+conditional mean given $\mathcal G$ is $0$ and its conditional variance is at most
+\[
+\|f\|_\infty^2\Lambda^2(e^{\gamma_0^2Q}-1)\int_F\!\int_F\mathbf 1_{\{|x-y|<e^{-v}\}}W_v(x)W_v(y)\,dx\,dy\le
+\|f\|_\infty^2\Lambda^2(e^{\gamma_0^2Q}-1)\,\Delta_v,
+\]
+where $\Delta_v=Z_v(F)\sup_{x\in F}Z_v(\bar B(x,e^{-v}))$.
+
+We claim that $\Delta_v\to0$ almost surely as $v\to\infty$ through the integers. Work on the event of
+Lemma~\ref{lem:gmc}. By vague convergence, $\limsup_vZ_v(F)\le Z(F)<\infty$ for the compact set $F$. Suppose that
+$\sup_{x\in F}Z_v(\bar B(x,e^{-v}))$ does not tend to $0$. Then there are $a_0>0$, integers $v_j\to\infty$ and points
+$x_j\in F$ with $Z_{v_j}(\bar B(x_j,e^{-v_j}))\ge a_0$. Passing to a subsequence, $x_j\to x_*\in F$. For each $r>0$,
+eventually $\bar B(x_j,e^{-v_j})\subseteq\bar B(x_*,r)$, so $Z_{v_j}(\bar B(x_*,r))\ge a_0$. The upper bound for vague
+limits on compact sets gives $Z(\bar B(x_*,r))\ge a_0$ for every $r>0$. So $Z(\{x_*\})\ge a_0$, which contradicts
+Lemma~\ref{lem:gmc}. This proves the claim.
+
+By the conditional Chebyshev inequality, for $\epsilon_2>0$ the probability that the integral exceeds $\epsilon_2$ in absolute value
+is at most $\E\min\bigl(1,\|f\|_\infty^2\Lambda^2(e^{\gamma_0^2Q}-1)\Delta_v/\epsilon_2^2\bigr)$, which tends to $0$ by
+dominated convergence.
+\end{proof}
+
+\begin{lemma}\label{lem:average}
+Let $g$ be a measurable stationary ergodic random field with $0\le g\le\Lambda$ and mean $m_g=\E g(0)$, independent of
+$\mathcal W$. For $Q\in\N$ let $\bar g_Q(y)$ be the average of $g$ over the ball $B(y,e^{Q/2})$. Let $f\in\Cc$. Then
+\[
+\limsup_{t\to\infty}\E\Bigl|\int f(x)W_{t-Q}(x)\bigl(g(e^tx)-m_g\bigr)dx\Bigr|\le\Lambda|F_1|\,\|f\|_\infty\,\tau(e^{-Q/2})+
+\|f\|_1\,\E|\bar g_Q(0)-m_g| .
+\]
+The right side tends to $0$ as $Q\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Put $v=t-Q$ and $B_Q=B(0,e^{Q/2})$. Substituting $x=x'-e^{-t}h$,
+\[
+\int f(x)W_v(x)\bar g_Q(e^tx)\,dx=\frac1{|B_Q|}\int_{B_Q}\!\int f(x'-e^{-t}h)W_v(x'-e^{-t}h)g(e^tx')\,dx'\,dh.
+\]
+So the difference between $\int fW_vg(e^t\cdot)\,dx$ and $\int fW_v\bar g_Q(e^t\cdot)\,dx$ is the average over $h\in
+B_Q$ of $\int[f(x')W_v(x')-f(x'-e^{-t}h)W_v(x'-e^{-t}h)]g(e^tx')\,dx'$. Here $e^{-t}|h|\le e^{-v}e^{-Q/2}$. For $t$ so
+large that $e^{-t+Q/2}\le1$, the bracket vanishes unless $x'\in F_1$, and Lemma~\ref{lem:transl} with $a=e^{-Q/2}$ bounds
+its mean by $\varpi_f(e^{-t+Q/2})+\|f\|_\infty\tau(e^{-Q/2})$. With $0\le g\le\Lambda$, the mean absolute difference is
+at most $\Lambda|F_1|(\varpi_f(e^{-t+Q/2})+\|f\|_\infty\tau(e^{-Q/2}))$, and $\varpi_f(e^{-t+Q/2})\to0$ as
+$t\to\infty$.
+
+Next, by independence, $\E W_v=1$ and stationarity of $\bar g_Q$,
+$\E|\int fW_v(\bar g_Q(e^t\cdot)-m_g)\,dx|\le\int|f(x)|\,\E|\bar g_Q(e^tx)-m_g|\,dx=\|f\|_1\E|\bar g_Q(0)-m_g|$.
+This proves the inequality. By Lemma~\ref{lem:transl}, $\tau(e^{-Q/2})\to0$. By the mean ergodic theorem for the
+action of $\R^d$ by translations, with averages over balls, $\bar g_Q(0)\to m_g$ in $L^1$ as $Q\to\infty$.
+\end{proof}
+
+\begin{proposition}\label{prop:homog}
+Let $N$ be a stationary ergodic random measure with finite intensity $m=\E[N([0,1)^d)]$, independent of $\mathcal W$.
+For every $f\in\Cc$, $T_t(N)(f)-mZ_t(f)\to0$ in probability as $t\to\infty$ through the integers. Hence
+$T_t(N)(f)\to mZ(f)$ in probability.
+\end{proposition}
+
+\begin{proof}
+Since $N$ is stationary with finite intensity, $\E[N(dz)]=m\,dz$. Since $N$ and $\mathcal W$ are independent, for
+every jointly measurable $\Psi\ge0$ we have $\E\int\Psi(z,\mathcal W)\,N(dz)=m\int\E\Psi(z,\mathcal W)\,dz$.
+
+\emph{Smoothing.} Let $0<a\le1$, let $\psi_a$ be a smooth probability density supported in $B(0,a)$, and let
+$g_a(y)=\int\psi_a(y-z)\,N(dz)$. Put $\Psi_t(y)=f(e^{-t}y)W_t(e^{-t}y)$. Then
+\[
+T_t(g_a)(f)-T_t(N)(f)=e^{-dt}\iint\psi_a(h)\bigl[\Psi_t(z+h)-\Psi_t(z)\bigr]dh\,N(dz).
+\]
+For $|h|\le a$ the bracket is at most $|f(e^{-t}(z+h))-f(e^{-t}z)|\,W_t(e^{-t}(z+h))+|f(e^{-t}z)|\,|W_t(e^{-t}(z+h))-
+W_t(e^{-t}z)|$, and it vanishes unless $e^{-t}z\in F_1$. By Lemma~\ref{lem:transl} with $v=t$ its mean is at most
+$\varpi_f(a)+\|f\|_\infty\tau(a)$. Hence
+\[
+\E\bigl|T_t(g_a)(f)-T_t(N)(f)\bigr|\le m\,|F_1|\bigl(\varpi_f(a)+\|f\|_\infty\tau(a)\bigr)\qquad\text{for all }t.
+\]
+The field $g_a$ is continuous, stationary and ergodic, being a translation-equivariant function of $N$, and $\E
+g_a(0)=m$.
+
+\emph{Capping.} For $\Lambda>0$ let $g_{a,\Lambda}=\min(g_a,\Lambda)$ and $m_{a,\Lambda}=\E g_{a,\Lambda}(0)$. Then
+$\E|T_t(g_a)(f)-T_t(g_{a,\Lambda})(f)|\le\|f\|_1\E[(g_a(0)-\Lambda)_+]$ for all $t$, and both $\E[(g_a(0)-\Lambda)_+]$
+and $m-m_{a,\Lambda}$ tend to $0$ as $\Lambda\to\infty$. Also $\E|Z_t(f)|\le\|f\|_1$.
+
+\emph{Bounded densities.} The field $g=g_{a,\Lambda}$ is stationary, ergodic and bounded by $\Lambda$. For $Q\in\N$
+and $v=t-Q$,
+\[
+T_t(g)(f)-m_{a,\Lambda}Z_t(f)=\int f(W_t-W_v)g(e^t\cdot)\,dx+\int fW_v\bigl(g(e^t\cdot)-m_{a,\Lambda}\bigr)dx
++m_{a,\Lambda}\bigl(Z_v(f)-Z_t(f)\bigr).
+\]
+The first term tends to $0$ in probability by Lemma~\ref{lem:last}. The last tends to $0$ almost surely by
+Lemma~\ref{lem:gmc}. The middle term is controlled by Lemma~\ref{lem:average}.
+
+\emph{Conclusion.} Write $T_t(N)(f)-mZ_t(f)$ as the sum of $T_t(N)(f)-T_t(g_a)(f)$, $T_t(g_a)(f)-T_t(g_{a,\Lambda})(f)$,
+$T_t(g_{a,\Lambda})(f)-m_{a,\Lambda}Z_t(f)$ and $(m_{a,\Lambda}-m)Z_t(f)$. This gives six terms. Let $\epsilon_2>0$. Two of the terms tend to $0$ in probability. Applying Markov's inequality to the
+other four and using the bounds above,
+\begin{align*}
+&\limsup_{t\to\infty}\Pp\bigl(|T_t(N)(f)-mZ_t(f)|>6\epsilon_2\bigr)\\
+&\quad\le\frac{m|F_1|(\varpi_f(a)+\|f\|_\infty\tau(a))+
+\|f\|_1\E[(g_a(0)-\Lambda)_+]+|m-m_{a,\Lambda}|\,\|f\|_1}{\epsilon_2}\\
+&\qquad+\frac{\Lambda|F_1|\,\|f\|_\infty\tau(e^{-Q/2})+\|f\|_1\E|\bar g_Q(0)-m_{a,\Lambda}|}{\epsilon_2},
+\end{align*}
+where $\bar g_Q$ is the ball average of $g_{a,\Lambda}$. Let $Q\to\infty$, then $\Lambda\to\infty$, then $a\to0$. The
+right side tends to $0$. The final claim follows since $Z_t(f)\to Z(f)$ almost surely.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:branch1}]
+Let $M'$ be a copy of $M$ independent of $\mathcal W$, as in~\eqref{eq:Tfixed}. Let $m=\E[M([0,1)^d)]\in[0,\infty]$.
+Since $M$ is stationary and not almost surely zero, $m>0$.
+
+\emph{Finite intensity.} For $\kappa>0$ let $N_\kappa(dx)=\mathbf 1_{\{M(B(x,1))\le\kappa\}}M(dx)$. The map $x\mapsto
+M(B(x,1))$ is lower semicontinuous, so $N_\kappa$ is a random measure. It is a translation-equivariant function of $M$,
+so it is stationary and ergodic. Cut $[0,1)^d$ into $n_d$ cubes of diameter less than $1$. If such a cube $P$ contains
+a point $x$ with $M(B(x,1))\le\kappa$, then $P\subseteq B(x,1)$ and $N_\kappa(P)\le M(P)\le\kappa$; otherwise
+$N_\kappa(P)=0$. So $N_\kappa([0,1)^d)\le n_d\kappa$, and $m_\kappa=\E[N_\kappa([0,1)^d)]$ is finite. As
+$\kappa\uparrow\infty$, $N_\kappa\uparrow M$ because $M(B(x,1))<\infty$ for all $x$, so $m_\kappa\uparrow m$ by
+monotone convergence.
+
+Let $N'_\kappa$ be the same function of $M'$. It is independent of $\mathcal W$. Let $f\in\Cc^+$ with $\int f\,dx>0$.
+Since $T_t$ is positive, $T_t(M')(f)\ge T_t(N'_\kappa)(f)$. By~\eqref{eq:Tfixed}, for every $v\ge0$ and $t\in\N$,
+\[
+\Pp(M(f)>v)=\Pp(T_t(M')(f)>v)\ge\Pp(T_t(N'_\kappa)(f)>v).
+\]
+By Proposition~\ref{prop:homog}, $T_t(N'_\kappa)(f)\to m_\kappa Z(f)$ in probability. As $\{y>v\}$ is open, the
+$\liminf$ over $t$ of the right side is at least $\Pp(m_\kappa Z(f)>v)$. So $\Pp(M(f)>v)\ge\Pp(m_\kappa Z(f)>v)$ for
+all $v$ and $\kappa$. Suppose $m=\infty$. Then $m_\kappa\to\infty$, and $\Pp(M(f)>v)\ge\Pp(Z(f)>v/m_\kappa)\to\Pp(Z(f)>0)$
+as $\kappa\to\infty$. Since $\E[Z(f)]=\int f\,dx>0$, $\Pp(Z(f)>0)>0$. Then $\Pp(M(f)=\infty)>0$, which contradicts the
+fact that $M$ is a Radon measure. Hence $m<\infty$.
+
+\emph{Identification.} Now $M'$ itself is stationary, ergodic, independent of $\mathcal W$ and of finite intensity $m$.
+Let $f_1,\dots,f_p\in\Cc$. By~\eqref{eq:Tfixed} the vector $(T_t(M')(f_i))_{i\le p}$ has the law of $(M(f_i))_{i\le p}$
+for every $t\in\N$. By Proposition~\ref{prop:homog} it converges in probability to $(mZ(f_i))_{i\le p}$. So
+$(M(f_i))_{i\le p}\eqlaw(mZ(f_i))_{i\le p}$, and $M\eqlaw mZ$.
+\end{proof}
+
+\begin{remark}
+The proof uses three properties of the kernel: compact support in Lemma~\ref{lem:last}, the bound~\eqref{eq:kquad} in
+Lemma~\ref{lem:transl}, and the form of Lemma~\ref{lem:gmc}, which gives a nonzero diffuse limit $Z$ for $\gamma_0^2<2d$.
+For $\gamma_0^2\ge2d$ a nondegenerate limit is impossible \cite[Theorem~2.10]{RV}, and the argument gives nothing.
+Conversely, every $mZ$ with $m>0$ is a stationary ergodic solution of~\eqref{eq:star} with this generator, for every
+$0<\varepsilon\le1$, by Lemma~\ref{lem:zscale}.
+\end{remark}
+
+\section{The atomic solution for the same generator}\label{sec:dual}
+
+We first record the scaling of the chaos $Z$ of Lemma~\ref{lem:gmc} at every real scale.
+
+\begin{lemma}\label{lem:zscale}
+Let $0<\gamma_0^2<2d$ and let $Z$ be as in Lemma~\ref{lem:gmc}.
+\begin{enumerate}
+\item[(i)] Fix $t\ge0$ and $\lambda=e^t$, and let $Z^{(t)}$ be the chaos built in the same way from the field $X^{(t)}$ of
+Lemma~\ref{lem:split}. Then $Z^{(t)}$ has the law of $Z$, it is independent of $\mathcal F_t$, and almost surely
+$Z(dx)=e^{-dt}W_t(x)\,Z^{(t)}_\lambda(dx)$.
+\item[(ii)] $Z$ is stationary. If $O_1,O_2$ are open sets with $|x-y|\ge1$ for all $x\in O_1$, $y\in O_2$, then
+$Z|_{O_1}$ and $Z|_{O_2}$ are independent. $Z$ is ergodic, and almost surely $Z\ne0$.
+\item[(iii)] For every $m>0$, $mZ$ solves~\eqref{eq:star} for every $0<\varepsilon\le1$ with generator
+$\gamma_0X_t-(d+\gamma_0^2/2)t$, $t=\ln(1/\varepsilon)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The first two claims follow from Lemma~\ref{lem:split}. Let $f\in\Cc^+$. As in Lemma~\ref{lem:line}(i),
+$(Z_s(f))_{s\ge0}$ is an $(\mathcal F_s)$-martingale. By Lemma~\ref{lem:gmc}, $(Z_n(f))_n$ is uniformly integrable and
+converges almost surely to $Z(f)$, so $Z_n(f)=\E[Z(f)\mid\mathcal F_n]$. For real $s\le n$ this gives
+$Z_s(f)=\E[Z_n(f)\mid\mathcal F_s]=\E[Z(f)\mid\mathcal F_s]$. By L\'evy's upward theorem, $Z_s(f)\to Z(f)$ almost surely as
+$s\to\infty$ through the reals. On the other hand, $W_{t+n}(x)=W_t(x)W^{(t)}_n(\lambda x)$ with
+$W^{(t)}_n(y)=\exp(\gamma_0X^{(t)}_n(y)-\gamma_0^2n/2)$, and the substitution $y=\lambda x$ gives
+\[
+Z_{t+n}(f)=e^{-dt}\int f(y/\lambda)\,W_t(y/\lambda)\,Z^{(t)}_n(dy).
+\]
+By Lemma~\ref{lem:gmc} for $X^{(t)}$, the right side converges almost surely to $e^{-dt}\int
+f(y/\lambda)W_t(y/\lambda)\,Z^{(t)}(dy)$, since the integrand is continuous with compact support. The left side
+converges to $Z(f)$. Apply this to $f\in\mathcal C$.
+
+(ii) The law of $X$ is invariant under translations, so $Z$ is stationary. For $f\in\Cc$ vanishing outside $O_i$,
+$Z(f)=\lim_nZ_n(f)$ is almost surely a function of $X|_{O_i}$. For $x\in O_1$, $y\in O_2$ we have
+$\E[X_s(x)X_t(y)]=K_{s\wedge t}(x-y)=0$ by (K1), so $X|_{O_1}$ and $X|_{O_2}$ are independent, and so are $Z|_{O_1}$ and
+$Z|_{O_2}$. The proof of ergodicity in Section~\ref{sec:mixing} applies, with the bound $2\nu_{|x|}$ replaced by $0$
+for $|x|\ge2j+1$. Since $\E[Z(f)]=\int f\,dx>0$ for some $f\in\Cc^+$, $\Pp(Z\ne0)>0$; the event $\{Z=0\}$ is invariant,
+so it has probability $0$.
+
+(iii) Put $\omega_t=\gamma_0X_t-(d+\gamma_0^2/2)t$, so that $e^{\omega_t}=e^{-dt}W_t$. By (i),
+$mZ(dx)=e^{\omega_t(x)}\,(mZ^{(t)})_\lambda(dx)$, where $mZ^{(t)}$ is independent of $\mathcal F_t$, hence of
+$\omega_t$, and $((mZ^{(t)})_\lambda(A))_A=(mZ^{(t)}(A/\varepsilon))_A\eqlaw(mZ(A/\varepsilon))_A$ with
+$\varepsilon=1/\lambda$.
+\end{proof}
+
+Now let $d\ge2$, $0<\alpha<1$, $0<\sigma<1$, $\gamma=\alpha\sigma$ and $H$ be as in Theorem~\ref{thm:main}, and take
+$\gamma_0=\gamma$ in Section~\ref{sec:gmc}; this is allowed since $\gamma^2<1<2d$. Put $c_\alpha=\alpha/\Gamma(1-\alpha)$.
+Let $\mathcal N$ be a random measure such that, conditionally on $\mathcal W$, $\mathcal N=\sum_{(x,z)\in\Upsilon}z\,\delta_x$ for a Poisson
+process $\Upsilon$ on $\R^d\times(0,\infty)$ with intensity $Z(dx)\,c_\alpha z^{-\alpha-1}dz$. That such a measure
+solves the star equation is the premise of case~3 and is implicit in the scaling heuristic~\cite[Section~6.2,
+(6.4)--(6.6)]{RV}; part (c) below verifies it for completeness. The new point is the consequence stated after (c).
+
+\begin{proposition}\label{prop:dual}
+\begin{enumerate}
+\item[(a)] For every measurable $h\ge0$, $\E[e^{-\mathcal N(h)}\mid\mathcal W]=\exp(-\int h^\alpha\,dZ)$. In particular
+$\E[e^{-q\mathcal N(A)}\mid Z]=e^{-q^\alpha Z(A)}$ for $q\ge0$ and Borel $A$, and the values of $\mathcal N$ on disjoint sets are
+conditionally independent given $Z$. So $\mathcal N$ is the atomic chaos of case~3 described in Section~\ref{sec:intro}.
+\item[(b)] Almost surely $\mathcal N$ is a nonzero, purely atomic Radon measure. $\mathcal N$ is stationary. If $O_1,O_2$ are open sets
+with $|x-y|\ge1$ for all $x\in O_1$, $y\in O_2$, then $\mathcal N|_{O_1}$ and $\mathcal N|_{O_2}$ are independent. $\mathcal N$ is ergodic.
+\item[(c)] $\mathcal N$ solves~\eqref{eq:star} for every $0<\varepsilon\le1$ with the generator
+$\omega_t=\sigma X_t-(H+\sigma^2/2)t$, $t=\ln(1/\varepsilon)$, of Theorem~\ref{thm:main}.
+\end{enumerate}
+Consequently, the star equation with this good generator has two stationary ergodic nonzero solutions, $M$ and $\mathcal N$,
+and neither is equal in law to a constant multiple of the other.
+\end{proposition}
+
+\begin{proof}
+(a) By the Laplace functional of a Poisson process, conditionally on $\mathcal W$,
+\[
+-\ln\E[e^{-\mathcal N(h)}\mid\mathcal W]=\int\!\!\int_0^\infty\bigl(1-e^{-zh(x)}\bigr)c_\alpha z^{-\alpha-1}dz\,Z(dx)=\int
+h(x)^\alpha\,Z(dx),
+\]
+because $\int_0^\infty(1-e^{-zy})\alpha z^{-\alpha-1}dz=y^\alpha\alpha\int_0^\infty(1-e^{-w})w^{-\alpha-1}dw=
+y^\alpha\Gamma(1-\alpha)$ for $y\ge0$. The conditional law given $\mathcal W$ depends only on $Z$. Taking
+$h=\sum_iq_i\mathbf 1_{A_i}$ for disjoint $A_i$ gives the remaining claims.
+
+(b) For a bounded Borel set $A$, $\E[e^{-q\mathcal N(A)}]=\E[e^{-q^\alpha Z(A)}]\to1$ as $q\downarrow0$, so $\mathcal N(A)<\infty$ almost
+surely; hence $\mathcal N$ is a Radon measure. It is a countable sum of point masses, so it is purely atomic. By
+Lemma~\ref{lem:zscale}(ii), $Z\ne0$ almost surely; then the intensity of $\Upsilon$ has infinite total mass, so $\Upsilon$ is
+nonempty and $\mathcal N\ne0$. The law of $Z$ is invariant under translations and the conditional construction commutes with
+translations, so $\mathcal N$ is stationary. For $O_1,O_2$ as stated and measurable sets $E_1,E_2$, the restrictions of $\Upsilon$
+to $O_1\times(0,\infty)$ and $O_2\times(0,\infty)$ are conditionally independent given $\mathcal W$ by (P2), and the
+conditional law of $\mathcal N|_{O_i}$ is a measurable function $F_i(Z|_{O_i})$. So
+$\Pp(\mathcal N|_{O_1}\in E_1,\mathcal N|_{O_2}\in E_2)=\E[F_1(Z|_{O_1})F_2(Z|_{O_2})]=\E[F_1(Z|_{O_1})]\,\E[F_2(Z|_{O_2})]$ by
+Lemma~\ref{lem:zscale}(ii). Ergodicity follows as in Section~\ref{sec:mixing}.
+
+(c) Fix $t\ge0$ and $\lambda=e^t$, and let $Z^{(t)}$ be as in Lemma~\ref{lem:zscale}(i). Conditionally on $\mathcal W$,
+let $\Upsilon'$ be a Poisson process with intensity $Z^{(t)}(dy)\,c_\alpha z^{-\alpha-1}dz$, and put
+$\mathcal N'=\sum_{(y,z)\in\Upsilon'}z\,\delta_y$. Then $(Z^{(t)},\mathcal N')$ has the law of $(Z,\mathcal N)$. The conditional law of $\mathcal N'$ given
+$\mathcal W$ depends only on $Z^{(t)}$, which is independent of $\mathcal F_t$; so $\mathcal N'$ is independent of $\mathcal F_t$.
+Put $\tilde{\mathcal N}(dx)=e^{\omega_t(x)}\mathcal N'_\lambda(dx)$. For measurable $h\ge0$, $\tilde{\mathcal N}
+(h)=\int h(y/\lambda)e^{\omega_t(y/\lambda)}\mathcal N'(dy)$, and $\omega_t$ is $\mathcal F_t$-measurable. By (a) for $\mathcal N'$,
+\[
+\E\bigl[e^{-\tilde{\mathcal N}(h)}\bigm|\mathcal W\bigr]=\exp\Bigl(-\int h(y/\lambda)^\alpha e^{\alpha\omega_t(y/\lambda)}\,
+Z^{(t)}(dy)\Bigr).
+\]
+By the definition of $H$, $\alpha(H+\sigma^2/2)=d+\gamma^2/2$, and $\alpha\sigma=\gamma$. So
+$\alpha\omega_t=\gamma X_t-(d+\gamma^2/2)t$ and $e^{\alpha\omega_t}=e^{-dt}W_t$. By Lemma~\ref{lem:zscale}(i) the
+exponent equals $-\int h^\alpha\,dZ$. Hence $\E[e^{-\tilde{\mathcal N}(h)}]=\E[e^{-\mathcal N(h)}]$ for every $h\in\Cc^+$, and $\tilde{\mathcal N}
+\eqlaw \mathcal N$. With $M^\varepsilon=\mathcal N'_\lambda$, which is independent of $\omega_t$ and satisfies
+$(M^\varepsilon(A))_A\eqlaw(\mathcal N(A/\varepsilon))_A$, this is~\eqref{eq:star}.
+
+Finally, $M$ is nonzero and has no atoms (Theorem~\ref{thm:main}), while every constant multiple of $\mathcal N$ is purely
+atomic; and every positive multiple of $M$ is diffuse while $\mathcal N\ne0$ has atoms.
+\end{proof}
+
+\section*{Code and data availability}
+The paper uses no data. The script \texttt{check\_exponents.py} in the repository
+\url{https://github.com/yspennstate/star-equation-atomless-solution} checks, in exact rational arithmetic, the
+identities of Lemma~\ref{lem:param} for four choices of $(d,\alpha,\sigma)$, and compares the constant
+$\Gamma(1-\beta)/(d-1)$ in the Laplace exponent of Section~\ref{sec:tail} with a numerical quadrature. It needs
+Python~3 and no other packages.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a broader research project on the use of AI systems in mathematics. On 2 December 2026 Codex
+agents (OpenAI, model gpt-6.2-astra), working on a list of open problems, proposed the Poisson segment construction,
+the mixing bound, the tail theorem and the proof of the first case without moment assumptions, with numerical checks.
+On 3 December 2026 three further agents audited these arguments against~\cite{RV}, \cite{ARV} and~\cite{RSV} and found
+no error; one of them was a Claude agent (Anthropic). The other two were AI agents. In December 2026 Claude
+Opus~5.5 agents (Anthropic), working in Claude Code, re-derived the arguments against the sources, wrote the proofs out
+and wrote the paper. An AI referee (Claude Opus~5.5, working in Claude Code) then read the paper and, later, the
+revision. At its suggestion we added Proposition~\ref{prop:tvlower},
+whose argument one of the auditing agents had sketched, and Proposition~\ref{prop:dual}, and stated explicitly that the example lies in the regime $\gamma/\alpha<1$;
+Claude Opus~5.5 agents wrote out these proofs. The star equation, the notion of a good solution, the parametrization
+of Section~6.3 of~\cite{RV} and Conjecture~6.4 are due to Rhodes and Vargas~\cite{RV}, building on Allez, Rhodes and
+Vargas~\cite{ARV}; the classification problem goes back to Barral, Jin, Rhodes and Vargas and to Duplantier, Rhodes,
+Sheffield and Vargas, as cited in~\cite[Section~6.3]{RV}; the infinitely divisible version of the conjecture and the
+subordination description of the atomic chaos for general $\alpha$ are due to Rhodes, Sohier and Vargas~\cite{RSV}. The
+theory of Gaussian multiplicative chaos used in Sections~\ref{sec:branch1} and~\ref{sec:dual} is due to Kahane, as
+presented in~\cite[Section~2.1]{RV}. Theorems~\ref{thm:main}, \ref{thm:tail} and~\ref{thm:branch1}, Proposition~\ref{prop:tvlower}, and the consequence
+of Proposition~\ref{prop:dual} that this good generator admits two ergodic solutions that are not constant multiples of
+each other are, as far as we know, new; parts (a)--(c) of Proposition~\ref{prop:dual} are implicit in~\cite[Sections~6.2
+and~6.3]{RV} and are included for completeness. The author chose the
+line of problems and directed the work, and is responsible for every mathematical claim in the paper, for any remaining
+error, and for decisions concerning its dissemination.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+\begin{longtable}{p{0.25\linewidth}p{0.67\linewidth}}
+\toprule
+$d$, $\alpha$, $\sigma$, $\gamma$ & dimension, root of the star equation, line intermittency, $\gamma=\alpha\sigma$\\
+$\bar\gamma$ & intermittency $\gamma/\alpha$ of a generator, as in~\cite[Section~6.2]{RV}\\
+$\gamma_0$ & free chaos parameter with $0<\gamma_0^2<2d$ (Sections~\ref{sec:gmc}, \ref{sec:branch1}, \ref{sec:dual})\\
+$H$, $\beta$ & $(d+\gamma^2/2)/\alpha-\sigma^2/2$, and the tail exponent $(d-1)/(H-1)$\\
+$\varepsilon$, $t$, $\lambda$ & scale in~\eqref{eq:star}, $t=\ln(1/\varepsilon)$, $\lambda=e^t$\\
+$\omega_\varepsilon$, $\omega_t$, $M^\varepsilon$ & generator of the star equation, and the rescaled independent copy\\
+$|A|$, $B(x,r)$, $\bar B(x,r)$, $\bar B_1$ & Lebesgue measure, open and closed balls, closed unit ball\\
+$V_m$, $|S^{d-1}|$, $\pi$, $\Hd^1$, $\Hd^{d-1}$ & unit ball volume in $\R^m$, sphere area, uniform law on $S^{d-1}$,
+length and $(d-1)$-dimensional measure\\
+$\nu_\lambda$, $\nu|_O$, $\mathcal C$, $P_1$, $P_2$ & the measure $A\mapsto\nu(\lambda A)$, restriction, fixed countable
+test class, laws in the definition of $\dTV$\\
+$\epsilon_0$, $\epsilon_1$, $\epsilon_2$, $\epsilon$, $a_0$ & small positive numbers in local arguments
+(Sections~\ref{sec:setting}, \ref{sec:mixing}, \ref{sec:branch1}, \ref{sec:tail}), a mass threshold
+(Lemmas~\ref{lem:line} and~\ref{lem:last})\\
+$\varphi$, $k$, $C_k$ & bump, scale kernel, constant in~\eqref{eq:kquad}\\
+$K_t$, $\chi$ & covariance $\int_0^tk(e^sz)\,ds$, and the deficit bound of (K4)\\
+$\mathcal W$, $X_t$, $\mathcal F_t$, $X^{(t)}$ & white noise, Gaussian field, its filtration, the split field
+(Lemma~\ref{lem:split})\\
+$U_t$, $W_t$ & $e^{\sigma X_t-\sigma^2t/2}$ (lines) and $e^{\gamma_0X_t-\gamma_0^2t/2}$\\
+$Z_t$, $Z$, $Z^{(t)}$ & $W_t\,dx$, its limit (the subcritical chaos), the chaos of $X^{(t)}$\\
+$\ell=(\theta,b)$, $d\ell$, $\overline{xy}$ & line with direction $\theta$ and offset $b\in\theta^\perp$, the measure
+$\pi(d\theta)\Hd^{d-1}(db)$, line through $x\ne y$\\
+$G_{\ell,t}$, $G_\ell$, $E_\ell$, $\Sigma_j$ & approximating and limiting line chaos, convergence event, dyadic sums\\
+$G^O_\ell$, $G^O_{\ell,L}$, $w^L_j$, $G^{[n]}_\ell$ & local versions of the line chaos, cut-offs of a segment, chaos of
+the increments after $n$ (Lemma~\ref{lem:line})\\
+$\Xi$, $\mu$, $\Pi$ & space of triples $(c,r,\theta)$, intensity $dc\,r^{-d-1}dr\,\pi(d\theta)$, Poisson process\\
+$L(c,r,\theta)$, $\ell(c,\theta)$ & segment and its carrier line\\
+$M$, $M_{\le1}$, $\Phi$, $M'$ & the solution~\eqref{eq:M}, its short-segment part, the construction map, a copy\\
+$\mathfrak R$, $z_0$ & rotation and translation of a rigid motion\\
+$\rho$, $R$, $O_i$, $\nu_R$, $C_0$, $C$ & window radius, separation, windows, mean number of common segments, constants\\
+$\Pi_1$, $\Pi_2$, $\Pi_{12}$, $\eta$ & segments meeting one or both windows, cap width\\
+$\mathcal C_i$, $\Phi_i$, $\mathrm{sh}_x$ & test class and local maps for window $O_i$, translation by $x$\\
+$\mathcal Q$, $\mathcal D$ & functional detecting a common charged line, and its domain of integration
+(Proposition~\ref{prop:tvlower})\\
+$\varsigma$, $b$, $\xi$, $\zeta$, $Y$, $J$ & coordinates of a centre, true and proxy contributions, proxy mass,
+$\int G_\ell(\bar B_1)^\beta d\ell$\\
+$S$, $C_S$, $q$, $D_1$, $D_2$ & stable variable, its tail bound, comparison exponent, error terms\\
+$T_t(N)$, $T_t(g)$ & star transform of a measure or density (Section~\ref{sec:branch1})\\
+$F$, $F_1$, $\varpi_f$, $\tau$ & support of $f$, its $1$-neighbourhood, modulus of $f$, translation modulus\\
+$\psi_a$, $g_a$, $\Lambda$, $g_{a,\Lambda}$, $m_{a,\Lambda}$ & mollifier, smoothed density, cap, capped density and its
+mean\\
+$Q$, $v$, $V$, $\Delta_v$, $\bar g_Q$ & number of discarded scales, $t-Q$, residual multiplier, variance bound,
+ball average\\
+$m$, $\kappa$, $N_\kappa$, $m_\kappa$, $n_d$ & intensity, truncation level, truncated solution, its intensity, number of
+small cubes\\
+$\mathcal N$, $\Upsilon$, $c_\alpha$, $\mathcal N'$, $\tilde{\mathcal N}$ & atomic chaos of case~3, its Poisson process of atoms, $\alpha/\Gamma(1-\alpha)$,
+copy and rescaled copy (Section~\ref{sec:dual})\\
+$\vartheta$, $c_\sigma$ & weight in the goodness condition, constant in Lemma~\ref{lem:line}(iii)\\
+\bottomrule
+\end{longtable}
+
+\begin{thebibliography}{99}
+\bibitem{ARV} R.~Allez, R.~Rhodes and V.~Vargas, \emph{Lognormal $\star$-scale invariant random measures}, Probab.
+Theory Related Fields \textbf{155} (2013), no.~3--4, 751--788, \url{https://doi.org/10.1007/s00440-012-0412-9};
+cited from \arxiv{1102.1895} (version~3).
+\bibitem{RSV} R.~Rhodes, J.~Sohier and V.~Vargas, \emph{L\'evy multiplicative chaos and star scale invariant random
+measures}, Ann. Probab. \textbf{42} (2014), no.~2, 689--724, \url{https://doi.org/10.1214/12-AOP810},
+\arxiv{1201.5219}.
+\bibitem{RV} R.~Rhodes and V.~Vargas, \emph{Gaussian multiplicative chaos and applications: a review}, Probab. Surv. \textbf{11} (2014), 315--392,
+\url{https://doi.org/10.1214/13-PS218}; page numbers refer to \arxiv{1305.6221} (version~1).
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
