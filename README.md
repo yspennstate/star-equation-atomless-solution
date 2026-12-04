@@ -2,6 +2,8 @@
 
 Yitzchak Shmalo, December 2026.
 
+DOI: https://doi.org/10.5281/zenodo.24843445
+
 Rhodes and Vargas conjecture that every nontrivial ergodic lognormal star-scale invariant random measure on R^d
 belongs, up to a constant factor, to one of four families. In case 3 (alpha < 1 and gamma^2 < 2d) the predicted family
 is the atomic Gaussian multiplicative chaos of the dual phase, and they add that a stronger decay of dependence than
